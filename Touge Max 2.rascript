@@ -698,7 +698,7 @@ TimeTrials = [
 for it in TimeTrials{
     achievement(
         title = it["Title"],
-        points = 5,
+        points = 10,
         description = format("In Time Trial, achieve a time of {0}",it["Desc"]),
         trigger = contextState() == 1 &&
             currentGamemode() == 2 &&
@@ -1104,5 +1104,6 @@ for it in StoryLookup{
         lower_is_better = true
     )
 }
+
 
 
