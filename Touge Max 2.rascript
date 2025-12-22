@@ -171,7 +171,7 @@ for exam in ExamList{
             currentGamemode() == 5 &&
             currentSchoolExam() == exam["ID"] &&
             prev(successStatus()) == 0 &&
-            trigger_when(successStatus() == 1)
+            successStatus() == 1
     )
 }
 
@@ -215,7 +215,7 @@ for it in StoryTitles{
             currentGamemode() == 4 &&
             currentStoryMission() == it["MissionID"] &&
             prev(successStatus()) == 0 &&
-            trigger_when(successStatus() == 1)
+            successStatus() == 1
     )
 }
 
@@ -265,11 +265,9 @@ for track in TrackListKB{
                 currentGamemode() == 0 &&
                 currentTrack() == track &&
                 currentHeat() == heat["DiffID"] &&
-                trigger_when(
-                    racePosition() == 1 &&
-                    prev(hasFinished()) == 0 &&
-                    hasFinished() == 1
-                )
+                racePosition() == 1 &&
+                prev(hasFinished()) == 0 &&
+                hasFinished() == 1
         )
     }
 }
@@ -284,11 +282,9 @@ achievement(
         currentGamemode() == 0 &&
         currentTrack() == 8 &&
         opponentCar() == 0x1c && // MR_F-CAR
-        trigger_when(
-            racePosition() == 1 &&
-            prev(hasFinished()) == 0 &&
-            hasFinished() == 1
-        )
+        racePosition() == 1 &&
+        prev(hasFinished()) == 0 &&
+        hasFinished() == 1
 )
 
 // vs Tsuchiya 2
@@ -300,11 +296,9 @@ achievement(
         currentGamemode() == 0 &&
         currentTrack() == 8 &&
         opponentCar() == 0x1e && // 4WD_VIVI
-        trigger_when(
-            racePosition() == 1 &&
-            prev(hasFinished()) == 0 &&
-            hasFinished() == 1
-        )
+        racePosition() == 1 &&
+        prev(hasFinished()) == 0 &&
+        hasFinished() == 1
 )
 
 // Collect-a-thon Achievements
@@ -381,7 +375,7 @@ for it in CarsCollection{
             currentGamemode() == 1 &&
             currentTrack() == it["TrackID"] &&
             prev(isCarUnlocked(it["CarID"]) == 0) &&
-            trigger_when(isCarUnlocked(it["CarID"]) == 1)
+            isCarUnlocked(it["CarID"]) == 1
     )
 }
 
@@ -476,7 +470,7 @@ achievement(
 achievement(
     title = "Toyota Prius II",
     points = 5,
-    description = "Win a race while being in 1st gear from start to finish (special vehicles not allowed)",
+    description = "Win a race while being in 1st gear from start to finish and without using a special vehicle",
     trigger = once(
             prev(hasPlayerControl()) == 0 &&
             hasPlayerControl() == 1
@@ -519,8 +513,8 @@ achievement(
     trigger = contextState() == 1 &&
         hasPlayerControl() == 1 &&
         prev(maxDriftPoints()) >= 4950 &&
-        prev(maxDriftPoints()) <= 4999 &&
-        trigger_when(maxDriftPoints() >= 5000)
+        prev(maxDriftPoints()) <= 4999 && // initially the delta was at =4999 but you can score several points within a frame so I added a bit of leeway
+        maxDriftPoints() >= 5000
 )
 
 // King Heat w/ Light Car
@@ -603,10 +597,10 @@ for it in SpecialsPoints{
             currentGamemode() == 0 &&
             currentCar() == it["CarID"] &&
             trigger_when(
-            racePosition() == 1 &&
-            prev(hasFinished()) == 0 &&
-            hasFinished() == 1
-        )
+                racePosition() == 1 &&
+                prev(hasFinished()) == 0 &&
+                hasFinished() == 1
+            )
     )
 }
 
@@ -615,7 +609,7 @@ for it in SpecialsPoints{
 TimeTrials = [
     {
         "Title": "Hachiroku",
-        "Desc": "1:45 in Sky Line using the FR_TREN (route left, any condition)",
+        "Desc": "1:45 on the left route of Sky Line using the FR_TREN",
         "TrackID": 0,
         "CarID": 0,
         "TimeReq": 6300,
@@ -623,7 +617,7 @@ TimeTrials = [
     },
     {
         "Title": "Shutoku Battle",
-        "Desc": "1:08 in Night Cruise using the RR_P911 (route right, any condition)",
+        "Desc": "1:08 on the right route of Night Cruise using the RR_P911",
         "TrackID": 1,
         "CarID": 0x18,
         "TimeReq": 4080,
@@ -631,7 +625,7 @@ TimeTrials = [
     },
     {
         "Title": "Most Wanted",
-        "Desc": "2:20 in Big Bridge using the FR_BM3 (route right, any condition)",
+        "Desc": "2:20 on the right route of Big Bridge using the FR_BM3",
         "TrackID": 2,
         "CarID": 0x1a,
         "TimeReq": 8400,
@@ -639,7 +633,7 @@ TimeTrials = [
     },
     {
         "Title": "The Gigachino Reigns",
-        "Desc": "2:02 in Double Ring using the FR_CAPU (route right, any condition)",
+        "Desc": "2:02 on the right route of Double Ring using the FR_CAPU",
         "TrackID": 3,
         "CarID": 0x20,
         "TimeReq": 7320,
@@ -647,7 +641,7 @@ TimeTrials = [
     },
     {
         "Title": "Kansei Dorifto",
-        "Desc": "2:40 in Tight Down using the FR_FD7 (route right, any condition)",
+        "Desc": "2:40 on the right route of Tight Down using the FR_FD7",
         "TrackID": 4,
         "CarID": 0,
         "TimeReq": 9600,
@@ -655,7 +649,7 @@ TimeTrials = [
     },
     {
         "Title": "Cozy Cossie",
-        "Desc": "2:26 in Mt. Snow using the 4WD_ESCO (route right, any condition)",
+        "Desc": "2:26 on the right route of Mt. Snow using the 4WD_ESCO",
         "TrackID": 5,
         "CarID": 0x25,
         "TimeReq": 8760,
@@ -663,7 +657,7 @@ TimeTrials = [
     },
     {
         "Title": "When in Doubt, Flat Out",
-        "Desc": "2:07 in Rock Island using the 4WD_IMP (route left, any condition)",
+        "Desc": "2:07 on the left route of Rock Island using the 4WD_IMP",
         "TrackID": 6,
         "CarID": 0x27,
         "TimeReq": 7620,
@@ -671,7 +665,7 @@ TimeTrials = [
     },
     {
         "Title": "Family Trip",
-        "Desc": "2:16 in Dirt Way using the 4WD_STAG (route right, any condition)",
+        "Desc": "2:16 on the right route of Dirt Way using the 4WD_STAG",
         "TrackID": 7,
         "CarID": 0x2c,
         "TimeReq": 8160,
@@ -679,7 +673,7 @@ TimeTrials = [
     },
     {
         "Title": "Going Professional",
-        "Desc": "1:08 in Short Track using the MR_GT390 (route right, any condition)",
+        "Desc": "1:08 on the right route of Short Track using the MR_GT390",
         "TrackID": 8,
         "CarID": 0x1b,
         "TimeReq": 4080,
@@ -687,7 +681,7 @@ TimeTrials = [
     },
     {
         "Title": "Nothing More to Learn",
-        "Desc": "1:22 in School Zone using the MR_F-CAR (route left, any condition)",
+        "Desc": "1:22 on the left route of School Zone using the MR_F-CAR",
         "TrackID": 9,
         "CarID": 0x1c,
         "TimeReq": 4920,
@@ -1104,6 +1098,7 @@ for it in StoryLookup{
         lower_is_better = true
     )
 }
+
 
 
 
