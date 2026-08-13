@@ -588,11 +588,12 @@ Racemode = {
 }
 
 BadName1 = {
+    0x00: "FAKE",
     0x01: "FATTY",
     0x02: "BRAGGER",
     0x03: "SCREAM",
     0x04: "CRASH",
-    0x05: "GO GO",
+    0x05: "GO GO ",
     0x06: "KILLER",
     0x07: "UNIQUE",
     0x08: "SMART",
@@ -604,6 +605,15 @@ BadName1 = {
     0x0e: "OGG",
     0x0f: "WONDER",
     0x10: "CRYSTAL",
+    0x11: "ELECTRIC",
+    0x12: "REAL",
+    0x13: "MUST",
+    0x14: "HEARTFUL",
+    0x15: "KAMI KAZE",
+    0x16: "LIGHTNING",
+    0x17: "TOP",
+    0x18: "SAMURAI",
+    0x19: "KING OF",
 }
 
 BadName2 = {
@@ -644,6 +654,13 @@ Track = {
 Direction = {
     0x00: "Hill Climb",
     0x01: "Downhill",
+}
+
+Weather = {
+    0x00: "Sunny",
+    0x01: "Rainy",
+    0x02: "Snowy",
+    0x03: "Thunderstorm",
 }
 
 CategoryRaceEvent = {
@@ -766,17 +783,37 @@ function inGamePlayerInfoPointer() => dword(0x36f390)
 
 function inGamePlayerInfoNotNull() => dword(0x36f390) !=0
 
+function playerHealthPointer() => dword(inGamePlayerInfoPointer() + 0x28)
+
+function playerHealthNotNull() => dword(inGamePlayerInfoPointer() + 0x28) !=0
+
+function rivalHealthPointer() => dword(inGamePlayerInfoPointer() + 0x2c)
+
+function rivalHealthNotNull() => dword(inGamePlayerInfoPointer() + 0x2c) !=0
+
+function driftDataPointer() => dword(inGamePlayerInfoPointer() + 0x34)
+
+function driftDataNotNull() => dword(inGamePlayerInfoPointer() + 0x34) !=0
+
 function raceInfoPointer() => dword(0x36f804)
 
 function raceInfoNotNull() => dword(0x36f804) !=0
 
 // Addresses
 
+function cursorPosition() => dword(0x329040)
+
+function runtime() => dword(0x36ef94)
+
 function inGameContextState() => dword(inGamePlayerInfoPointer() + 0x8)
 
-function playerHealth() => dword(dword(inGamePlayerInfoPointer() + 0x28))
+function playerHealth() => dword(playerHealthPointer())
 
-function driftCombo() => dword(dword(inGamePlayerInfoPointer() + 0x34) + 0x8ac)
+function rivalHealth() => dword(rivalHealthPointer())
+
+function driftScore() => dword(driftDataPointer() + 0x8a0)
+
+function driftCombo() => dword(driftDataPointer() + 0x8ac)
 
 function currentSpeed() => float(raceInfoPointer() + 0x18)
 
@@ -796,19 +833,21 @@ function remainingCorners() => dword(raceInfoPointer() + 0xb0)
 
 function driftPointsTarget() => dword(raceInfoPointer() + 0x26c)
 
-function collisionCheck() => dword(0x37cf10) == 1
-
-function inGameStatus() => dword(0x640300)
+function collisionCheck() => dword(0x42f3f8)
 
 function currentGamemode() => dword(0x642240)
 
-function currentTrackConquest() => byte(0x6422a0)
+function currentTrack() => byte(0x6422a0)
 
-function courseDirectionConquest() => byte(0x6422a1)
+function courseDirection() => byte(0x6422a1)
+
+function weather() => byte(0x6422a2)
 
 function rivalTeamSize() => dword(0x6422e8)
 
 function currentRival() => dword(0x6422ec)
+
+function carType() => word(0x642390)
 
 function currentCarModelConquest() => word(0x64239c)
 
@@ -816,9 +855,11 @@ function currentRivalCarModel() => word(0x642468)
 
 function currentRaceMode() => dword(0x6425f4)
 
+function driftTargetCategoryRace() => dword(0x642630)
+
 function AdvanceRaceStatus() => dword(0x642644)
 
-function currentCategoryRaceLevel() => dword(0x642648) + 1
+function currentCategoryRaceLevel() => dword(0x642648)
 
 function currentCategoryRaceEvent() => dword(0x64264c)
 
@@ -831,8 +872,6 @@ function playerCarID() => word(0x6471fc)
 function garageSize() => dword(0x6474f4)
 
 function timeOfDay() => byte(0x648540)
-
-function weather() => byte(0x648541)
 
 function numberOfDays() => dword(0x648544)
 
@@ -862,7 +901,7 @@ function targetTimeMS() => (dword(raceInfoPointer() + 0x270) * 60000) + (dword(r
 
 function prizeDate(PrizeID) => dword(0x648924 + PrizeID*4)
 
-function prizeStatus(PrizeID) => bit7(0x648927 + PrizeID*4) // each prize value is 0x1fffffff by default, this returns 1 when they're not unlocked, 0 when they're unlocked (the max number of days is far below 0x1fffffff)
+function prizeStatus(PrizeID) => bit7(0x648927 + PrizeID*4) // each prize value is 0xffffffff by default, this returns 1 when they're not unlocked, 0 when they're unlocked (the max number of days is far below 0x1fffffff)
 
 function rivalWins(RivalID) => word(0x649dd4 + RivalID*2)
 
@@ -870,7 +909,7 @@ function teamDefeated(TeamID) => word(0x64a98c + TeamID*2)
 
 function sponsorUnlockStatus(SponsorID) => byte(0x65363c + SponsorID)
 
-function categoryRaceLevel(TrackConquestID) => byte(0x653663 + TrackConquestID)
+function categoryRaceClearLevel(TrackConquestID) => byte(0x653663 + TrackConquestID)
 
 function categoryRaceResult(TrackConquestID,CategoryRaceLevel,CategoryRaceEventID) => byte(0x65367e + TrackConquestID*64 + categoryRaceLevel*8 + CategoryRaceEventID)
 
@@ -886,10 +925,9 @@ function prizeNumber(){
     return TotalPrizes
 }
 
-function categoryRaceClear(TrackConquestID,CurrentLevel){
-    return TrackConquestID == currentTrackConquest() &&
-        CurrentLevel == currentCategoryRaceLevel() &&
-        categoryRaceLevel(TrackConquestID) == prev(categoryRaceLevel(TrackConquestID)) + 1 &&
+function categoryRaceClear(CurrentLevel){
+    return CurrentLevel == currentCategoryRaceLevel() &&
+        categoryRaceClearLevel(currentTrack()) == prev(categoryRaceClearLevel(currentTrack())) + 1 &&
         inGamePlayerInfoNotNull() &&
         inGameContextState() == 5 &&
         prev(inGameContextState()) == 6
@@ -903,7 +941,26 @@ function defeatRival(RivalID){
         prev(inGameContextState()) == 6
 }
 
+function categoryRaceWin(){
+    return driftDataNotNull() &&
+        inGamePlayerInfoNotNull() &&
+        driftScore() >= driftTargetCategoryRace() &&
+        driftTargetCategoryRace() > 0 &&
+        inGameContextState() == 4 &&
+        prev(inGameContextState()) == 3 &&
+        currentGamemode() == 1
+}
+
 // Achievements
+
+achievement(
+    title = "The 1st of Many",
+    type = "progression",
+    points = 1,
+    description = "Defeat your 1st rival",
+    trigger = defeatRival(currentRival()) &&
+        numberOfWins() == 1
+)
 
 SlashersInfo = [
     {
@@ -943,34 +1000,680 @@ SlashersInfo = [
     },
 ]
 
-// 0x10,0x3a,0x5f,0x87,0xb2,0xdf,0x10d,0x13d
-
 for it in SlashersInfo{
     achievement(
         title = it["Name"],
         points = 10,
+        type = "progression",
         description = "Defeat " + it["Track"] + "'s Slasher " + it["Name"],
         trigger = defeatRival(it["RivalID"])
     )
 }
 
 achievement(
-    title = "Forever Knights",
+    title = "Forever Nights",
     points = 25,
+    type = "win_condition",
     description = "Defeat the Emotional King at Aso",
     trigger = defeatRival(0x13d)
 )
 
-for it in Sponsor{
+TrickstersInfo = [
+    {
+        "RivalID": 17,
+        "Name": "Sepia Bullet",
+    },
+    {
+        "RivalID": 18,
+        "Name": "Eternal Splash",
+    },
+    {
+        "RivalID": 19,
+        "Name": "Global Lancer",
+    },
+    {
+        "RivalID": 20,
+        "Name": "Hi-Fi",
+    },
+    {
+        "RivalID": 21,
+        "Name": "Hakone One Man",
+    },
+    {
+        "RivalID": 22,
+        "Name": "Spirit B-1",
+    },
+    {
+        "RivalID": 23,
+        "Name": "Soon Soon Soon",
+    },
+    {
+        "RivalID": 24,
+        "Name": "Lightning Shift Takuya",
+    },
+    {
+        "RivalID": 25,
+        "Name": "Compact Bullet",
+    },
+    {
+        "RivalID": 26,
+        "Name": "Power Driven",
+    },
+    {
+        "RivalID": 27,
+        "Name": "Under The Star",
+    },
+    {
+        "RivalID": 28,
+        "Name": "Quick Shot",
+    },
+    {
+        "RivalID": 59,
+        "Name": "Tail Cracker",
+    },
+    {
+        "RivalID": 60,
+        "Name": "Over Weight",
+    },
+    {
+        "RivalID": 61,
+        "Name": "Must Steer",
+    },
+    {
+        "RivalID": 62,
+        "Name": "Tour Of Death Valley",
+    },
+    {
+        "RivalID": 63,
+        "Name": "PT Subarist",
+    },
+    {
+        "RivalID": 64,
+        "Name": "Corner Nature",
+    },
+    {
+        "RivalID": 65,
+        "Name": "VIP Drift",
+    },
+    {
+        "RivalID": 96,
+        "Name": "Peep Learning",
+    },
+    {
+        "RivalID": 97,
+        "Name": "Compact Meteor",
+    },
+    {
+        "RivalID": 98,
+        "Name": "Red Eye",
+    },
+    {
+        "RivalID": 99,
+        "Name": "Northern Lights",
+    },
+    {
+        "RivalID": 100,
+        "Name": "Low Pressure",
+    },
+    {
+        "RivalID": 101,
+        "Name": "Rotary Charm",
+    },
+    {
+        "RivalID": 102,
+        "Name": "Outer R",
+    },
+    {
+        "RivalID": 136,
+        "Name": "Soulful Iroha",
+    },
+    {
+        "RivalID": 137,
+        "Name": "Dark Knights",
+    },
+    {
+        "RivalID": 138,
+        "Name": "IT-FR",
+    },
+    {
+        "RivalID": 139,
+        "Name": "Alfiesta Vol1",
+    },
+    {
+        "RivalID": 140,
+        "Name": "WRC Star",
+    },
+    {
+        "RivalID": 141,
+        "Name": "Wagon Counter",
+    },
+    {
+        "RivalID": 142,
+        "Name": "Hyper Exhaust",
+    },
+    {
+        "RivalID": 143,
+        "Name": "Hill Priest",
+    },
+    {
+        "RivalID": 144,
+        "Name": "Specialty Drug",
+    },
+    {
+        "RivalID": 152,
+        "Name": "God Shift Bunta",
+    },
+    {
+        "RivalID": 179,
+        "Name": "India Rally",
+    },
+    {
+        "RivalID": 180,
+        "Name": "Ensue Sugar",
+    },
+    {
+        "RivalID": 181,
+        "Name": "DC Testament",
+    },
+    {
+        "RivalID": 182,
+        "Name": "Heavy Meltdown",
+    },
+    {
+        "RivalID": 183,
+        "Name": "Crumbling Shadow",
+    },
+    {
+        "RivalID": 184,
+        "Name": "Cruel Chaser",
+    },
+    {
+        "RivalID": 185,
+        "Name": "Crucial Drifter",
+    },
+    {
+        "RivalID": 186,
+        "Name": "High Pressure",
+    },
+    {
+        "RivalID": 187,
+        "Name": "R Highlander",
+    },
+    {
+        "RivalID": 194,
+        "Name": "Rashing Drift",
+    },
+    {
+        "RivalID": 224,
+        "Name": "SS Middle Age",
+    },
+    {
+        "RivalID": 225,
+        "Name": "Mortal Drifter",
+    },
+    {
+        "RivalID": 226,
+        "Name": "Straight Line",
+    },
+    {
+        "RivalID": 227,
+        "Name": "Winding Colonel",
+    },
+    {
+        "RivalID": 228,
+        "Name": "X-Line",
+    },
+    {
+        "RivalID": 229,
+        "Name": "Vandaler Hourt",
+    },
+    {
+        "RivalID": 230,
+        "Name": "Impulse",
+    },
+    {
+        "RivalID": 231,
+        "Name": "Renault Freak",
+    },
+    {
+        "RivalID": 270,
+        "Name": "Zoom Zoom Zoom",
+    },
+    {
+        "RivalID": 271,
+        "Name": "Blue Stinger",
+    },
+    {
+        "RivalID": 272,
+        "Name": "Primary FR",
+    },
+    {
+        "RivalID": 273,
+        "Name": "S401",
+    },
+    {
+        "RivalID": 274,
+        "Name": "Odin's Sword",
+    },
+    {
+        "RivalID": 275,
+        "Name": "Downhill Dinosaur",
+    },
+    {
+        "RivalID": 276,
+        "Name": "Merchant Speed",
+    },
+    {
+        "RivalID": 277,
+        "Name": "Crying Phoenix",
+    },
+    {
+        "RivalID": 278,
+        "Name": "DTM Evolution",
+    },
+    {
+        "RivalID": 318,
+        "Name": "Junior-Like",
+    },
+    {
+        "RivalID": 319,
+        "Name": "Kaminosugi",
+    },
+    {
+        "RivalID": 320,
+        "Name": "Jude Organic",
+    },
+    {
+        "RivalID": 321,
+        "Name": "Pathos",
+    },
+    {
+        "RivalID": 322,
+        "Name": "Counter Live",
+    },
+    {
+        "RivalID": 323,
+        "Name": "Camellia",
+    },
+    {
+        "RivalID": 324,
+        "Name": "Meet Again",
+    },
+    {
+        "RivalID": 325,
+        "Name": "Highest Rotary",
+    },
+    {
+        "RivalID": 326,
+        "Name": "Dark Paladin",
+    },
+    {
+        "RivalID": 349,
+        "Name": "D1 Type-S",
+    },
+    {
+        "RivalID": 350,
+        "Name": "D1 Type-R",
+    },
+    {
+        "RivalID": 351,
+        "Name": "D1 Type-A",
+    },
+    {
+        "RivalID": 352,
+        "Name": "D1 Type-D",
+    },
+    {
+        "RivalID": 353,
+        "Name": "D1 Type-J",
+    },
+    {
+        "RivalID": 354,
+        "Name": "D1 Type-V",
+    },
+    {
+        "RivalID": 355,
+        "Name": "Aki",
+    },
+    {
+        "RivalID": 356,
+        "Name": "Walker Tomo",
+    },
+    {
+        "RivalID": 357,
+        "Name": "Walker Yubo",
+    },
+    {
+        "RivalID": 358,
+        "Name": "Professor Masahiro",
+    },
+]
+
+for it in TrickstersInfo{
     achievement(
-        title = Sponsor[it],
-        points = 4,
-        description = "Sign up with sponsor " + Sponsor[it],
-        trigger = currentRival() == it + 0x169 &&
-            sponsorUnlockStatus(it) == 2 &&
-            prev(sponsorUnlockStatus(it)) == 1
+        title = it["Name"],
+        points = 3,
+        description = "Defeat Trickster " + it["Name"],
+        trigger = defeatRival(it["RivalID"])
     )
 }
+
+achievement(
+    title = "Kaido President",
+    points = 10,
+    description = "Defeat Kaido President",
+    trigger = defeatRival(327)
+)
+
+achievement(
+    title = "Ground Zero",
+    points = 25,
+    description = "Defeat Ground Zero",
+    trigger = defeatRival(0)
+)
+
+achievement(
+    title = "Master",
+    points = 5,
+    description = "Defeat Master once",
+    trigger = defeatRival(0x167)
+)
+
+achievement(
+    title = "huh",
+    points = 10,
+    description = "Defeat Master 20 times",
+    trigger = defeatRival(0x167) &&
+        rivalWins(0x167) == 20
+)
+
+achievement(
+    title = "Master Lord",
+    points = 10,
+    description = "Defeat Master Lord",
+    trigger = defeatRival(0x168)
+)
+
+TeamInfo = [
+    {
+        "ID": 0,
+        "Name": "Hakone Stalkers",
+        "Member1": 0x09,
+        "Size": 3,
+    },
+    {
+        "ID": 1,
+        "Name": "Skyline R",
+        "Member1": 0x0e,
+        "Size": 2,
+    },
+    {
+        "ID": 2,
+        "Name": "Spiral Sliders",
+        "Member1": 0x2e,
+        "Size": 4,
+    },
+    {
+        "ID": 3,
+        "Name": "Haruna Hill Climb Club",
+        "Member1": 0x32,
+        "Size": 3,
+    },
+    {
+        "ID": 4,
+        "Name": "2BAD",
+        "Member1": 0x45,
+        "Size": 2,
+    },
+    {
+        "ID": 5,
+        "Name": "Rise Ashanti",
+        "Member1": 0x4e,
+        "Size": 4,
+    },
+    {
+        "ID": 6,
+        "Name": "Nissan FR Style",
+        "Member1": 0x56,
+        "Size": 3,
+    },
+    {
+        "ID": 7,
+        "Name": "Akagi Blue Sign",
+        "Member1": 0x6e,
+        "Size": 2,
+    },
+    {
+        "ID": 8,
+        "Name": "God's Favourite",
+        "Member1": 0x77,
+        "Size": 2,
+    },
+    {
+        "ID": 9,
+        "Name": "MZ Big Cab",
+        "Member1": 0x7d,
+        "Size": 4,
+    },
+    {
+        "ID": 10,
+        "Name": "Dirty South",
+        "Member1": 0x82,
+        "Size": 2,
+    },
+    {
+        "ID": 11,
+        "Name": "Jail Emperor",
+        "Member1": 0x99,
+        "Size": 3,
+    },
+    {
+        "ID": 12,
+        "Name": "Neo Freeway Troops 1",
+        "Member1": 0xa3,
+        "Size": 4,
+    },
+    {
+        "ID": 13,
+        "Name": "Honda Club",
+        "Member1": 0xa7,
+        "Size": 2,
+    },
+    {
+        "ID": 14,
+        "Name": "Hearts Of Men",
+        "Member1": 0xc5,
+        "Size": 3,
+    },
+    {
+        "ID": 15,
+        "Name": "All4Love",
+        "Member1": 0xc8,
+        "Size": 2,
+    },
+    {
+        "ID": 16,
+        "Name": "Sixty Seconds",
+        "Member1": 0xd0,
+        "Size": 4,
+    },
+    {
+        "ID": 17,
+        "Name": "Downhill Guy",
+        "Member1": 0xd6,
+        "Size": 5,
+    },
+    {
+        "ID": 18,
+        "Name": "Hill Climb Guy",
+        "Member1": 0xf0,
+        "Size": 5,
+    },
+    {
+        "ID": 19,
+        "Name": "Black Eyed Peas",
+        "Member1": 0xfc,
+        "Size": 3,
+    },
+    {
+        "ID": 20,
+        "Name": "Blue Avalanche",
+        "Member1": 0x100,
+        "Size": 3,
+    },
+    {
+        "ID": 21,
+        "Name": "Show Inspector",
+        "Member1": 0x121,
+        "Size": 3,
+    },
+    {
+        "ID": 22,
+        "Name": "Break Reform",
+        "Member1": 0x12a,
+        "Size": 3,
+    },
+    {
+        "ID": 23,
+        "Name": "Skills 2 Dangerous",
+        "Member1": 0x12d,
+        "Size": 4,
+    },
+]
+
+function defeatTeam(RivalID){
+    currentTeam = 0
+    for it in TeamInfo{
+        if(it["Member1"] == RivalID) currentTeam = it["ID"]
+    }
+    return teamDefeated(currentTeam) == 1 &&
+    RivalID == currentRival() &&
+    prev(teamDefeated(currentTeam)) == 0
+
+}
+
+for it in TeamInfo{
+    achievement(
+        title = it["Name"],
+        points = it["Size"],
+        description = "Win a team battle against " + it["Name"],
+        trigger = defeatTeam(it["Member1"])
+    )
+}
+
+LoversInfo = [
+    {
+        "Order": 0,
+        "Name": "Flight Beats",
+        "RivalID": 0x1f,
+    },
+    {
+        "Order": 1,
+        "Name": "Hi Up R",
+        "RivalID": 0x42,
+    },
+    {
+        "Order": 2,
+        "Name": "Mailer Demon",
+        "RivalID": 0x67,
+    },
+    {
+        "Order": 3,
+        "Name": "Sweet Honey",
+        "RivalID": 0x68,
+    },
+    {
+        "Order": 4,
+        "Name": "Crimson Cab",
+        "RivalID": 0x91,
+    },
+    {
+        "Order": 5,
+        "Name": "Red Cool Hatch",
+        "RivalID": 0x92,
+    },
+    {
+        "Order": 6,
+        "Name": "Tailgater Ryoko",
+        "RivalID": 0x93,
+    },
+    {
+        "Order": 7,
+        "Name": "Quick Mouse",
+        "RivalID": 0xbc,
+    },
+    {
+        "Order": 8,
+        "Name": "Bacchus Queen",
+        "RivalID": 0xbd,
+    },
+    {
+        "Order": 9,
+        "Name": "Beat Slice",
+        "RivalID": 0xbe,
+    },
+    {
+        "Order": 10,
+        "Name": "Glass High Heels",
+        "RivalID": 0xbf,
+    },
+    {
+        "Order": 11,
+        "Name": "Hicome Strawberry",
+        "RivalID": 0xe8,
+    },
+    {
+        "Order": 12,
+        "Name": "Red Surprise",
+        "RivalID": 0xe9,
+    },
+    {
+        "Order": 13,
+        "Name": "Charming Secretary",
+        "RivalID": 0xea,
+    },
+    {
+        "Order": 14,
+        "Name": "Gloomy Exorcist",
+        "RivalID": 0x117,
+    },
+    {
+        "Order": 15,
+        "Name": "Platinum Spirit",
+        "RivalID": 0x118,
+    },
+    {
+        "Order": 16,
+        "Name": "White Line",
+        "RivalID": 0x119,
+    },
+    {
+        "Order": 17,
+        "Name": "Rise Dancing",
+        "RivalID": 0x148,
+    },
+    {
+        "Order": 18,
+        "Name": "Timberslash",
+        "RivalID": 0x149,
+    },
+]
+
+for it in LoversInfo{
+    achievement(
+        title = it["Name"],
+        points = 3,
+        description = "Defeat Lover " + it["Name"],
+        trigger = defeatRival(it["RivalID"])
+    )
+}
+
+achievement(
+    title = "Lonely Queen",
+    points = 10,
+    description = "Defeat Lover Lonely Queen",
+    trigger = defeatRival(0x14a)
+)
 
 PrizeInfo = [
     {
@@ -1177,381 +1880,478 @@ PrizeInfo = [
 
 for it in PrizeInfo{
     achievement(
-        title = it[Name],
+        title = it["Name"],
         points = 5,
-        description = "Obtain the " + it[Name] + " from " + it[Event],
-        trigger = prizeDate(it[ID]) < 1000 &&
-            prev(prizeDate(it[ID]) > 1000) &&
+        description = "Obtain the " + it["Name"] + " from " + it["Event"],
+        trigger = prizeDate(it["ID"]) < 1000 &&
+            prev(prizeDate(it["ID"]) > 1000) &&
             optionsCheck() == 0xffffffff
     )
 }
 
-LoversInfo = [
+// Category Races
+
+for it in Track{
+    achievement(
+        title = Track[it] + " Rookie",
+        points = 3,
+        description = "Win a Category Race in " + Track[it],
+        trigger = categoryRaceWin() &&
+            currentTrack() == it
+    )
+}
+
+CategoryRaceClearParam = [
     {
-        "Order": 0,
-        "Name": "Flight Beats",
-        "RivalID": 0x1f,
+        "Title": "Newcomer",
+        "Points": 4,
     },
     {
-        "Order": 1,
-        "Name": "Hi Up R",
-        "RivalID": 0x42,
+        "Title": "Casual",
+        "Points": 4,
     },
     {
-        "Order": 2,
-        "Name": "Mailer Demon",
-        "RivalID": 0x67,
+        "Title": "Amateur",
+        "Points": 4,
     },
     {
-        "Order": 3,
-        "Name": "Sweet Honey",
-        "RivalID": 0x68,
+        "Title": "Enthusiast",
+        "Points": 5,
     },
     {
-        "Order": 4,
-        "Name": "Crimson Cab",
-        "RivalID": 0x91,
+        "Title": "Regular",
+        "Points": 5,
     },
     {
-        "Order": 5,
-        "Name": "Red Cool Hatch",
-        "RivalID": 0x92,
+        "Title": "Specialist",
+        "Points": 5,
     },
     {
-        "Order": 6,
-        "Name": "Tailgater Ryoko",
-        "RivalID": 0x93,
+        "Title": "Expert",
+        "Points": 10,
     },
     {
-        "Order": 7,
-        "Name": "Quick Mouse",
-        "RivalID": 0xbc,
+        "Title": "Master",
+        "Points": 10,
     },
     {
-        "Order": 8,
-        "Name": "Bacchus Queen",
-        "RivalID": 0xbd,
+        "Title": "King",
+        "Points": 10,
     },
     {
-        "Order": 9,
-        "Name": "Beat Slice",
-        "RivalID": 0xbe,
-    },
-    {
-        "Order": 10,
-        "Name": "Glass High Heels",
-        "RivalID": 0xbf,
-    },
-    {
-        "Order": 11,
-        "Name": "Hicome Strawberry",
-        "RivalID": 0xe8,
-    },
-    {
-        "Order": 12,
-        "Name": "Red Surprise",
-        "RivalID": 0xe9,
-    },
-    {
-        "Order": 13,
-        "Name": "Charming Secretary",
-        "RivalID": 0xea,
-    },
-    {
-        "Order": 14,
-        "Name": "Gloomy Exorcist",
-        "RivalID": 0x117,
-    },
-    {
-        "Order": 15,
-        "Name": "Platinum Spirit",
-        "RivalID": 0x118,
-    },
-    {
-        "Order": 16,
-        "Name": "White Line",
-        "RivalID": 0x119,
-    },
-    {
-        "Order": 17,
-        "Name": "Rise Dancing",
-        "RivalID": 0x148,
-    },
-    {
-        "Order": 18,
-        "Name": "Timberslash",
-        "RivalID": 0x149,
+        "Title": "Emperor",
+        "Points": 25,
     },
 ]
 
-for it in LoversInfo{
+ClearLevel = 0
+
+for it in CategoryRaceClearParam{
+    ClearLevel = ClearLevel + 1
     achievement(
-        title = it["Name"],
-        points = 3,
-        description = "Defeat Lover " + it["Name"],
-        trigger = defeatRival(it["RivalID"])
+        title = "Category Race " + it["Title"],
+        points = it["Points"],
+        description = "Win 3 level " + ClearLevel + " Category Races on any track",
+        trigger = currentCategoryRaceLevel() + 1 == ClearLevel &&
+            categoryRaceClearLevel(currentTrack()) == ClearLevel &&
+            prev(categoryRaceClearLevel(currentTrack())) == categoryRaceClearLevel(currentTrack()) -1 &&
+            inGamePlayerInfoNotNull() &&
+            inGameContextState() == 5 &&
+            prev(inGameContextState()) == 6
     )
 }
+
+for it in Sponsor{
+    achievement(
+        title = Sponsor[it],
+        points = 4,
+        description = "Sign up with sponsor " + Sponsor[it],
+        trigger = currentRival() == it + 0x169 &&
+            sponsorUnlockStatus(it) == 2 &&
+            prev(sponsorUnlockStatus(it)) == 1
+    )
+}
+
+
+
+// Sidequest/challenges
 
 achievement(
-    title = "Lonely Queen",
-    points = 10,
-    description = "Defeat Lover Lonely Queen",
-    trigger = defeatRival(0x14a)
+    title = "Home Sweet Home",
+    points = 2,
+    description = "Upgrade your garage to level 10",
+    trigger = garageSize() == 25 &&
+        prev(garageSize()) == 24 &&
+        currentGamemode() == 1 &&
+        cursorPosition() == 15
 )
 
-TrickstersInfo = [
+achievement(
+    title = "Very Bold Person",
+    points = 25,
+    type = "missable",
+    description = "Defeat FR Benchmark before clearing Hakone",
+    trigger = defeatRival(32) &&
+        rivalWins(16) == 0
+)
 
-]
+achievement(
+    title = "No Time to Waste",
+    points = 5,
+    description = "Win a duel in under 10 seconds",
+    trigger = defeatRival(currentRival()) &&
+        raceInfoNotNull() &&
+        timeMS() < 10000
+)
 
-TeamInfo = [
-    {
-        "ID": 0,
-        "Name": "Hakone Stalkers",
-        "Member1": 0x09,
-        "Size": 3,
-    },
-    {
-        "ID": 1,
-        "Name": "Skyline R",
-        "Member1": 0x0e,
-        "Size": 2,
-    },
-    {
-        "ID": 2,
-        "Name": "Spiral Sliders",
-        "Member1": 0x2e,
-        "Size": 4,
-    },
-    {
-        "ID": 3,
-        "Name": "Haruna Hill Climb Club",
-        "Member1": 0x32,
-        "Size": 3,
-    },
-    {
-        "ID": 4,
-        "Name": "2BAD",
-        "Member1": 0x45,
-        "Size": 2,
-    },
-    {
-        "ID": 5,
-        "Name": "Rise Ashanti",
-        "Member1": 0x4e,
-        "Size": 4,
-    },
-    {
-        "ID": 6,
-        "Name": "Nissan FR Style",
-        "Member1": 0x56,
-        "Size": 3,
-    },
-    {
-        "ID": 7,
-        "Name": "Akagi Blue Sign",
-        "Member1": 0x6e,
-        "Size": 2,
-    },
-    {
-        "ID": 8,
-        "Name": "God's Favourite",
-        "Member1": 0x77,
-        "Size": 2,
-    },
-    {
-        "ID": 9,
-        "Name": "MZ Big Cab",
-        "Member1": 0x7d,
-        "Size": 4,
-    },
-    {
-        "ID": 10,
-        "Name": "Dirty South",
-        "Member1": 0x82,
-        "Size": 2,
-    },
-    {
-        "ID": 11,
-        "Name": "Jail Emperor",
-        "Member1": 0x99,
-        "Size": 3,
-    },
-    {
-        "ID": 12,
-        "Name": "Neo Freeway Troops 1",
-        "Member1": 0xa3,
-        "Size": 4,
-    },
-    {
-        "ID": 13,
-        "Name": "Honda Club",
-        "Member1": 0xa7,
-        "Size": 2,
-    },
-    {
-        "ID": 14,
-        "Name": "Hearts Of Men",
-        "Member1": 0xc5,
-        "Size": 3,
-    },
-    {
-        "ID": 15,
-        "Name": "All4Love",
-        "Member1": 0xc8,
-        "Size": 2,
-    },
-    {
-        "ID": 16,
-        "Name": "Sixty Seconds",
-        "Member1": 0xd0,
-        "Size": 4,
-    },
-    {
-        "ID": 17,
-        "Name": "Downhill Guy",
-        "Member1": 0xd6,
-        "Size": 5,
-    },
-    {
-        "ID": 18,
-        "Name": "Hill Climb Guy",
-        "Member1": 0xf0,
-        "Size": 5,
-    },
-    {
-        "ID": 19,
-        "Name": "Black Eyed Peas",
-        "Member1": 0xfc,
-        "Size": 3,
-    },
-    {
-        "ID": 20,
-        "Name": "Blue Avalanche",
-        "Member1": 0x100,
-        "Size": 3,
-    },
-    {
-        "ID": 21,
-        "Name": "Show Inspector",
-        "Member1": 0x121,
-        "Size": 3,
-    },
-    {
-        "ID": 22,
-        "Name": "Break Reform",
-        "Member1": 0x12a,
-        "Size": 3,
-    },
-    {
-        "ID": 23,
-        "Name": "Skills 2 Dangerous",
-        "Member1": 0x12d,
-        "Size": 4,
-    },
-]
+achievement(
+    title = "The Perfect Race",
+    points = 3,
+    description = "Win a SP Battle without losing any SP",
+    trigger = currentRaceMode() == 0 &&
+        inGamePlayerInfoNotNull() &&
+        playerHealthNotNull() &&
+        playerHealth() == 5000000 &&
+        rivalHealthNotNull() &&
+        rivalHealth() == 0 &&
+        prev(rivalHealth() > 0)
+)
 
-function defeatTeam(RivalID){
-    currentTeam = 0
-    for it in TeamInfo{
-        if(it["Member1"] == RivalID) currentTeam = it["ID"]
-    }
-    return teamDefeated(currentTeam) == 1 &&
-    RivalID == currentRival() &&
-    prev(teamDefeated(currentTeam)) == 0
-
-}
-
-for it in TeamInfo{
-    achievement(
-        title = it["Name"],
-        points = it["Size"],
-        description = "Win a team battle against " + it["Name"],
-        trigger = defeatTeam(it["Member1"])
-    )
-}
-
-
+achievement(
+    title = "Toyota Prius III",
+    points = 5,
+    description = "Win any battle using 1st gear only",
+    trigger = once(
+            inGamePlayerInfoNotNull() &&
+            inGameContextState() == 3 &&
+            prev(inGameContextState() == 2) &&
+            currentRival() != 0xffffffff
+        ) &&
+        defeatRival(currentRival()) &&
+        raceInfoNotNull() &&
+        gearChange() == 0 &&
+        never(inGameContextState() < 3) &&
+        never(currentGear() > 1)
+)
 
 achievement(
     title = "Wangan Midnight",
     points = 5,
-    description = "Reach 250km/h in a Battle",
+    description = "Reach 240km/h in a Battle",
     trigger = inGameContextState() == 3 &&
-        currentSpeed() >= 250.0 &&
-        prev(currentSpeed()) < 250.0 &&
+        currentSpeed() >= 240.0 &&
+        prev(currentSpeed()) < 240.0 &&
         currentRival() != 0xffffffff &&
         raceInfoNotNull()
 )
+
+achievement(
+    title = "A Full Combo Night",
+    points = 10,
+    description = "Complete a night with at least 20 wins and no loss",
+    trigger = prev(currentNightWins()) >= 20 &&
+        prev(currentNightLosses()) == 0 &&
+        timeOfDay() == 0 &&
+        prev(timeOfDay() == 1)
+)
+
+achievement(
+    title = "Corner Artist",
+    points = 5,
+    description = "Get 10,000 CA points in one drift section",
+    trigger = inGameContextState() == 3 &&
+        raceInfoNotNull() &&
+        currentCornerDriftPoints() >= 10000 &&
+        inGamePlayerInfoNotNull() &&
+        driftDataNotNull() &&
+        driftCombo() > prev(driftCombo())
+)
+
+achievement(
+    title = "Hole in One",
+    points = 3,
+    description = "Win a level 2 or more category race in the 1st corner",
+    trigger = once(
+            inGamePlayerInfoNotNull() &&
+            inGameContextState() == 3 &&
+            prev(inGameContextState() == 2) &&
+            currentCategoryRaceLevel() >= 1
+        ) &&
+        categoryRaceWin() &&
+        raceInfoNotNull() &&
+        inGamePlayerInfoNotNull() &&
+        disable_when(repeated(2, remainingCorners() < prev(remainingCorners())), inGameContextState() < 3) &&
+        never(inGameContextState() < 3) &&
+        never(!raceInfoNotNull())
+)
+
+achievement(
+    title = "A Walk in the Park",
+    points = 5,
+    description = "Win a category race with at least 10 drift sections left",
+    trigger = categoryRaceWin() &&
+        raceInfoNotNull() &&
+        remainingCorners() >= 10
+)
+
+D1CarsInfo = {
+    0xf2: "Katsuhiro Ueo",
+    0xec: "Nobuki Taniguchi",
+    0xe9: "Yoichi Imamura",
+    0xed: "Nobushige Kumakubo",
+    0xea: "Ken Nomura",
+    0xef: "Yuki Izumida",
+}
+
+for it in D1CarsInfo{
+    achievement(
+        title = D1CarsInfo[it],
+        points = 5,
+        description = "Win a level 10 Category Race using the " + CarModel[it],
+        trigger = categoryRaceWin() &&
+            currentCarModelConquest() == it &&
+            currentCategoryRaceLevel() == 9
+    )
+}
+
+achievement(
+    title = "Drift King",
+    points = 10,
+    description = "In Challenge mode, complete a CA Attack on any track without ever breaking your combo",
+    trigger = once(
+            inGameContextState() == 3 &&
+            prev(inGameContextState() == 2) &&
+            currentGamemode() == 3
+        ) &&
+        raceInfoNotNull() &&
+        inGamePlayerInfoNotNull() &&
+        driftDataNotNull() &&
+        never(remainingCorners() + driftCombo() != prev(remainingCorners() + driftCombo())) &&
+        never(inGameContextState() < 3) &&
+        trigger_when(
+            inGameContextState() == 4 &&
+            prev(inGameContextState() == 3)
+        )
+)
+
+TimeTrialParams = [
+    {
+        "Title": "German Engineering",
+        "Track": 1,
+        "TimeMins": 2,
+        "TimeSecs": 5,
+        "Car": 0x11f,
+        "Direction": 1,
+        "Weather": 0,
+    },
+    {
+        "Title": "Casual Tofu Delivery",
+        "Track": 0,
+        "TimeMins": 5,
+        "TimeSecs": 20,
+        "Car": 0x0b9,
+        "Direction": 1,
+        "Weather": 0,
+    },
+    {
+        "Title": "King of Akina",
+        "Track": 0,
+        "TimeMins": 5,
+        "TimeSecs": 15,
+        "Car": 0x05e,
+        "Direction": 0,
+        "Weather": 0,
+    },
+    {
+        "Title": "Akagi Red Suns Part 1",
+        "Track": 5,
+        "TimeMins": 4,
+        "TimeSecs": 5,
+        "Car": 0x032,
+        "Direction": 1,
+        "Weather": 0,
+    },
+    {
+        "Title": "Akagi Red Suns Part 2",
+        "Track": 5,
+        "TimeMins": 4,
+        "TimeSecs": 0,
+        "Car": 0x034,
+        "Direction": 0,
+        "Weather": 0,
+    },
+    {
+        "Title": "No Cutting This Time",
+        "Track": 3,
+        "TimeMins": 4,
+        "TimeSecs": 55,
+        "Car": 0x0c7,
+        "Direction": 1,
+        "Weather": 0,
+    },
+    {
+        "Title": "Eyes Closed",
+        "Track": 2,
+        "TimeMins": 4,
+        "TimeSecs": 55,
+        "Car": 0x088,
+        "Direction": 0,
+        "Weather": 0,
+    },
+    {
+        "Title": "King of the Hill",
+        "Track": 4,
+        "TimeMins": 2,
+        "TimeSecs": 15,
+        "Car": 0x0e0,
+        "Direction": 0,
+        "Weather": 0,
+    },
+    {
+        "Title": "Beat the Clock",
+        "Track": 4,
+        "TimeMins": 2,
+        "TimeSecs": 40,
+        "Car": 0x007,
+        "Direction": 1,
+        "Weather": 0,
+    },
+    {
+        "Title": "Brakes Preservation",
+        "Track": 7,
+        "TimeMins": 5,
+        "TimeSecs": 40,
+        "Car": 0x115,
+        "Direction": 1,
+        "Weather": 0,
+    },
+    {
+        "Title": "Rally Master",
+        "Track": 7,
+        "TimeMins": 5,
+        "TimeSecs": 20,
+        "Car": 0x050,
+        "Direction": 0,
+        "Weather": 2,
+    },
+    {
+        "Title": "The New President",
+        "Track": 6,
+        "TimeMins": 3,
+        "TimeSecs": 15,
+        "Car": 0x0f5,
+        "Direction": 1,
+        "Weather": 0,
+    },
+]
+
+for it in TimeTrialParams{
+    achievement(
+        title = it["Title"],
+        points = 10,
+        description = "In TA Attack, get a time of " + it["TimeMins"] + ":" + it["TimeSecs"] + " or less using the " + CarModel[it["Car"]] + " on " + Track[it["Track"]] + " " + Direction[it["Direction"]] + " in " + Weather[it["Weather"]] + " condition without hitting walls more than 5 times",
+        trigger = once(
+                currentGamemode() == 2 &&
+                currentCarModelConquest() == it["Car"] &&
+                currentTrack() == it["Track"] &&
+                courseDirection() == it["Direction"] &&
+                weather() == it["Weather"] &&
+                inGamePlayerInfoNotNull() &&
+                inGameContextState() == 3 &&
+                prev(inGameContextState() == 2)
+            ) &&
+            currentGamemode() == 2 &&
+            currentCarModelConquest() == it["Car"] &&
+            currentTrack() == it["Track"] &&
+            courseDirection() == it["Direction"] &&
+            weather() == it["Weather"] &&
+            raceInfoNotNull() &&
+            trigger_when(
+                timeMS() < (it["TimeMins"] * 60000 + it["TimeSecs"] * 1000) &&
+                inGamePlayerInfoNotNull() &&
+                inGameContextState() == 4 &&
+                prev(inGameContextState() == 3)
+            ) &&
+            never((repeated(60, once(repeated(60, once(repeated(60, once(repeated(60, once(repeated(60, once(collisionCheck() == 1) && 
+                always_true()) && collisionCheck() == 1) &&
+                always_true()) && collisionCheck() == 1) && 
+                always_true()) && collisionCheck() == 1) &&
+                always_true()) && collisionCheck() == 1) && 
+                always_true()) && collisionCheck() == 1)
+            ) &&
+            never(inGamePlayerInfoNotNull() && inGameContextState() < 3)
+    )
+}
+
 
 // Leaderboards
 
 // Rich Presence
 
 rich_presence_conditional_display(
-    inGameStatus() == 0 &&
-    prev(inGameStatus()) == 0 &&
+    raceInfoNotNull() &&
     (currentGamemode() == 1 || (currentGamemode() == 7 && prior(currentGamemode() == 1))),
-    "Conquest Mode | Day {0} | B.A.D. Name: {1}{2} | {3} wins | {4} CP | Driving a {5}",
+    "Conquest Mode | Day {0} | B.A.D. Name: {1}{2} | {3} wins | {4} prizes | {5} CP | Driving a {6}",
     rich_presence_value("Days",numberOfDays()),
     rich_presence_lookup("BAD_Name_1",currentBADName1(),BadName1),
     rich_presence_lookup("BAD_Name_2",currentBADName2(),BadName2),
     rich_presence_value("Wins",numberOfWins()),
+    rich_presence_value("Prizes",prizeNumber()),
     rich_presence_value("Money",currentCash()*1000),
     rich_presence_lookup("Car",currentCarSelected(playerCarID()),CarModel)
 )
 
 rich_presence_conditional_display(
-    (inGameStatus() == 1 || prev(inGameStatus() == 1)) && // a little weird but it can flicker sometimes
+    raceInfoNotNull() &&
     currentGamemode() == 1 &&
     currentRivalCarModel() != 0xffff,
     "Conquest Mode | Driving a {0} against {1} in a {2} at {3} {4}",
     rich_presence_lookup("Car",currentCarModelConquest(),CarModel),
     rich_presence_lookup("Rival",currentRival(),Rivals),
     rich_presence_lookup("Racemode",currentRaceMode(),Racemode),
-    rich_presence_lookup("Track",currentTrackConquest(),Track),
-    rich_presence_lookup("Direction",courseDirectionConquest(),Direction)
+    rich_presence_lookup("Track",currentTrack(),Track),
+    rich_presence_lookup("Direction",courseDirection(),Direction)
 )
 
 rich_presence_conditional_display(
-    (inGameStatus() == 1 || prev(inGameStatus() == 1)) &&
+    raceInfoNotNull() &&
     currentGamemode() == 1 &&
     currentRivalCarModel() == 0xffff &&
     AdvanceRaceStatus() == 0,
     "Conquest Mode | In {0} level {1} at {2} using a {3}",
     rich_presence_lookup("CategoryRaceEvent",currentCategoryRaceEvent(),CategoryRaceEvent),
-    rich_presence_value("Level",currentCategoryRaceLevel()),
-    rich_presence_lookup("Track",currentTrackConquest(),Track),
+    rich_presence_value("Level",currentCategoryRaceLevel() + 1),
+    rich_presence_lookup("Track",currentTrack(),Track),
     rich_presence_lookup("Car",currentCarModelConquest(),CarModel)
 )
 
 rich_presence_conditional_display(
-    (inGameStatus() == 1 || prev(inGameStatus() == 1)) &&
+    raceInfoNotNull() &&
     currentGamemode() == 1 &&
     currentRivalCarModel() == 0xffff &&
     AdvanceRaceStatus() == 1,
     "Conquest Mode | In Advance Race {0} at {1} using a {2}",
     rich_presence_lookup("AdvanceRaceEvent",currentAdvanceRaceEvent(),AdvanceRaceEvent),
-    rich_presence_lookup("Track",currentTrackConquest(),Track),
+    rich_presence_lookup("Track",currentTrack(),Track),
     rich_presence_lookup("Car",currentCarModelConquest(),CarModel)
 )
 
 rich_presence_conditional_display(
-    (inGameStatus() == 1 || prev(inGameStatus() == 1)) &&
+    raceInfoNotNull() &&
     currentGamemode() == 2,
     "Challenge Mode | Driving a {0} in TA Attack at {1} {2}",
     rich_presence_lookup("Car",currentCarModelConquest(),CarModel),
-    rich_presence_lookup("Track",currentTrackConquest(),Track),
-    rich_presence_lookup("Direction",courseDirectionConquest(),Direction)
+    rich_presence_lookup("Track",currentTrack(),Track),
+    rich_presence_lookup("Direction",courseDirection(),Direction)
 )
 
 rich_presence_conditional_display(
-    (inGameStatus() == 1 || prev(inGameStatus() == 1)) &&
+    raceInfoNotNull() &&
     currentGamemode() == 3,
     "Challenge Mode | Driving a {0} in CA Attack at {1} {2}",
     rich_presence_lookup("Car",currentCarModelConquest(),CarModel),
-    rich_presence_lookup("Track",currentTrackConquest(),Track),
-    rich_presence_lookup("Direction",courseDirectionConquest(),Direction)
+    rich_presence_lookup("Track",currentTrack(),Track),
+    rich_presence_lookup("Direction",courseDirection(),Direction)
 )
 
 rich_presence_conditional_display(
@@ -1565,3 +2365,5 @@ rich_presence_conditional_display(
 )
 
 rich_presence_display("Playing Kaido Racer")
+
+//
