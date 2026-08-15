@@ -795,15 +795,21 @@ function driftDataPointer() => dword(inGamePlayerInfoPointer() + 0x34)
 
 function driftDataNotNull() => dword(inGamePlayerInfoPointer() + 0x34) !=0
 
+function currentMenuPointer() => dword(0x36f458)
+
+function currentMenuNotNull() => dword(0x36f458) !=0
+
 function raceInfoPointer() => dword(0x36f804)
 
 function raceInfoNotNull() => dword(0x36f804) !=0
 
 // Addresses
 
-function cursorPosition() => dword(0x329040)
-
 function runtime() => dword(0x36ef94)
+
+function currentMovie() => dword(0x36f2b4)
+
+function videoMode() => dword(0x36f2cc)
 
 function inGameContextState() => dword(inGamePlayerInfoPointer() + 0x8)
 
@@ -814,6 +820,8 @@ function rivalHealth() => dword(rivalHealthPointer())
 function driftScore() => dword(driftDataPointer() + 0x8a0)
 
 function driftCombo() => dword(driftDataPointer() + 0x8ac)
+
+function currentMenu() => dword(currentMenuPointer() + 0x1c)
 
 function currentSpeed() => float(raceInfoPointer() + 0x18)
 
@@ -1983,7 +1991,8 @@ achievement(
     trigger = garageSize() == 25 &&
         prev(garageSize()) == 24 &&
         currentGamemode() == 1 &&
-        cursorPosition() == 15
+        currentMenuNotNull() &&
+        currentMenu() == 0x22
 )
 
 achievement(
@@ -2286,11 +2295,100 @@ for it in TimeTrialParams{
 
 // Leaderboards
 
+function speedrunStart(){
+    return currentMovie() == 8 &&
+        currentMenuNotNull() &&
+        currentMenu() == 0xfffffffd &&
+        prev(currentMenu() == 9) &&
+        playerCarID() == 0xffff &&
+        videoMode() == 0
+}
+
+function speedrunCancel(){
+    return currentMenuNotNull() &&
+        currentMenu() == 0x18 &&
+        prev(currentMenu() == 0x1a) ||
+        videoMode() == 1 ||
+        currentGamemode() == 9        
+}
+
+// checks that all the necessary bosses have been beaten as an extra layer of protection
+function speedrunCheck(){
+    return once(defeatRival(0x10)) &&
+        rivalWins(0x3a) + rivalWins(0x5f) >= 1 &&
+        rivalWins(0x87) + rivalWins(0xb2) >= 1 &&
+        rivalWins(0xdf) + rivalWins(0x10d) >= 1 &&
+        defeatRival(0x13d)
+}
+
+leaderboard(
+    "Any% Speedrun",
+    "Fastest time to beat the Emotional King from a new game, in a single session. Loading a save is not allowed. Make sure to use the 60Hz setting",
+    speedrunStart(),
+    speedrunCancel(),
+    speedrunCheck(),
+    value = measured(always_true()),
+    format = "FRAMES",
+    lower_is_better = true
+)
+
+function timeTrialStart(TrackID, DirectionID){
+    return currentGamemode() == 2 &&
+        currentTrack() == TrackID &&
+        courseDirection() == DirectionID &&
+        inGamePlayerInfoNotNull() &&
+        raceInfoNotNull() &&
+        inGameContextState() == 4 &&
+        prev(inGameContextState() == 3) &&
+        timeMS() > 80000
+}
+
+for i in Track{
+    for j in Direction{
+        leaderboard(
+            Track[i] + " " + Direction[j] + " Time Attack",
+            "Fastest time on " + Track[i] + " " + Direction[j] + " in TA Attack",
+            timeTrialStart(i, j),
+            always_false(),
+            always_true(),
+            value = timeMS()/10,
+            format = "MILLISECS",
+            lower_is_better = true
+        )
+    }
+}
+
+function cornerArtistStart(TrackID, DirectionID){
+    return currentGamemode() == 3 &&
+        currentTrack() == TrackID &&
+        courseDirection() == DirectionID &&
+        inGamePlayerInfoNotNull() &&
+        raceInfoNotNull() &&
+        inGameContextState() == 4 &&
+        prev(inGameContextState() == 3) &&
+        remainingCorners() == 0
+}
+
+for i in Track{
+    for j in Direction{
+        leaderboard(
+            Track[i] + " " + Direction[j] + " Corner Artist",
+            "Highest score on " + Track[i] + " " + Direction[j] + " in CA Attack",
+            cornerArtistStart(i, j),
+            always_false(),
+            always_true(),
+            value = driftScore()
+        )
+    }
+}
+
+
 // Rich Presence
 
 rich_presence_conditional_display(
-    raceInfoNotNull() &&
-    (currentGamemode() == 1 || (currentGamemode() == 7 && prior(currentGamemode() == 1))),
+    !raceInfoNotNull() && // This pointer is always null in the menus
+    (currentGamemode() == 1 || (currentGamemode() == 7 && prior(currentGamemode() == 1))) &&
+    playerCarID() != 0xffff, // to ensure that the player has a car, otherwise it shows that they're driving an ASL Garaiya
     "Conquest Mode | Day {0} | B.A.D. Name: {1}{2} | {3} wins | {4} prizes | {5} CP | Driving a {6}",
     rich_presence_value("Days",numberOfDays()),
     rich_presence_lookup("BAD_Name_1",currentBADName1(),BadName1),
