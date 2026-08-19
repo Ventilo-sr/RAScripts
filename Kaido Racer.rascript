@@ -401,117 +401,220 @@ Rivals = {
 CarModel = {
     0x000: "ASL Garaiya",
     0x001: "Daihatsu Mira",
+    0x002: "Daihatsu Mira",
     0x003: "Daihatsu Copen",
+    0x004: "Daihatsu Copen",
     0x005: "Daihatsu Storia",
+    0x006: "Daihatsu Storia",
     0x007: "Honda Beat",
+    0x008: "Honda Beat",
     0x009: "Honda Jazz",
+    0x00a: "Honda Jazz",
     0x00b: "Honda Civic EG6",
+    0x00c: "Honda Civic EG6",
     0x00d: "Honda Civic EK9",
+    0x00e: "Honda Civic EK9",
     0x00f: "Honda Civic EP3",
+    0x010: "Honda Civic EP3",
     0x011: "Honda CR-X",
+    0x012: "Honda CR-X",
     0x013: "Honda Prelude BB4",
+    0x014: "Honda Prelude BB4",
     0x015: "Honda Prelude BB6",
+    0x016: "Honda Prelude BB6",
     0x017: "Honda Integra DC2",
+    0x018: "Honda Integra DC2",
     0x019: "Honda Integra DC5",
+    0x01a: "Honda Integra DC5",
     0x01b: "Honda Accord CL1",
+    0x01c: "Honda Accord CL1",
     0x01d: "Honda Accord CL7",
+    0x01e: "Honda Accord CL7",
     0x01f: "Honda S2000",
+    0x020: "Honda S2000",
     0x021: "Honda NSX NA1",
+    0x022: "Honda NSX NA1",
     0x023: "Honda NSX NA2",
+    0x024: "Honda NSX NA2",
     0x025: "Mazda AZ-1",
+    0x026: "Mazda AZ-1",
     0x027: "Mazda 2",
+    0x028: "Mazda 2",
     0x029: "Mazda 3",
+    0x02a: "Mazda 3",
     0x02b: "Mazda 323",
     0x02c: "Mazda MX-5 NA8C",
+    0x02d: "Mazda MX-5 NA8C",
     0x02e: "Mazda MX-5 NB8C",
+    0x02f: "Mazda MX-5 NB8C",
     0x030: "Mazda 6",
+    0x031: "Mazda 6",
     0x032: "Mazda RX-7 FC3S",
+    0x033: "Mazda RX-7 FC3S",
     0x034: "Mazda RX-7 FD3S",
+    0x035: "Mazda RX-7 FD3S",
     0x036: "Mazda RX-8",
+    0x037: "Mazda RX-8",
     0x038: "Mitsubishi Colt",
+    0x039: "Mitsubishi Colt",
     0x03a: "Mitsubishi Mirage CA4A",
+    0x03b: "Mitsubishi Mirage CA4A",
     0x03c: "Mitsubishi Mirage CJ4A",
+    0x03d: "Mitsubishi Mirage CJ4A",
     0x03e: "Mitsubishi Mirage Asti",
+    0x03f: "Mitsubishi Mirage Asti",
     0x040: "Mitsubishi FTO",
+    0x041: "Mitsubishi FTO",
     0x042: "Mitsubishi Galant EC5A",
+    0x043: "Mitsubishi Galant EC5A",
     0x044: "Mitsubishi Galant E39A",
+    0x045: "Mitsubishi Galant E39A",
     0x046: "Mitsubishi Lancer Evolution III",
+    0x047: "Mitsubishi Lancer Evolution III",
     0x048: "Mitsubishi Lancer Evolution VI",
+    0x049: "Mitsubishi Lancer Evolution VI",
     0x04a: "Mitsubishi Lancer Evolution VII",
+    0x04b: "Mitsubishi Lancer Evolution VII",
     0x04c: "Mitsubishi Lancer Evolution VIII",
+    0x04d: "Mitsubishi Lancer Evolution VIII",
     0x04e: "Mitsubishi Starion GSR",
+    0x04f: "Mitsubishi Starion GSR",
     0x050: "Special Starion 4WD",
     0x051: "Mitsubishi GTO",
+    0x052: "Mitsubishi GTO",
     0x053: "Nissan March R",
     0x054: "Nissan March G#",
+    0x055: "Nissan March G#",
     0x056: "Nissan March 12c",
+    0x057: "Nissan March 12c",
     0x058: "Nissan Bluebird SSS-R",
+    0x059: "Nissan Bluebird SSS-R",
     0x05a: "Nissan Pulsar GTI-R",
     0x05b: "Nissan Pulsar VZ-R",
     0x05c: "Nissan 180SX Type X",
+    0x05d: "Nissan 180SX Type X",
     0x05e: "Nissan Silvia K's PS13",
+    0x05f: "Nissan Silvia K's PS13",
     0x060: "Nissan Silvia K's CS14",
+    0x061: "Nissan Silvia K's CS14",
     0x062: "Nissan Silvia K's CS14 (facelift)",
+    0x063: "Nissan Silvia K's CS14 (facelift)",
     0x064: "Nissan Silvia spec-R",
+    0x065: "Nissan Silvia spec-R",
     0x066: "Nissan Primera 2.0Te",
+    0x067: "Nissan Primera 2.0Te",
     0x068: "Nissan Primera 20V",
+    0x069: "Nissan Primera 20V",
     0x06a: "Nissan Laurel Club-S",
+    0x06b: "Nissan Laurel Club-S",
     0x06c: "Nissan Cefiro Cruising",
+    0x06d: "Nissan Cefiro Cruising",
     0x06e: "Nissan Skyline (HCR32)",
+    0x06f: "Nissan Skyline (HCR32)",
     0x070: "Nissan Skyline (BNR32)",
+    0x071: "Nissan Skyline (BNR32)",
     0x072: "Nissan Skyline (ECR33)",
+    0x073: "Nissan Skyline (ECR33)",
     0x074: "Nissan Skyline (BCNR33)",
+    0x075: "Nissan Skyline (BCNR33)",
     0x076: "Nissan Skyline (ER34)",
+    0x077: "Nissan Skyline (ER34)",
     0x078: "Nissan Skyline (BNR34)",
+    0x079: "Nissan Skyline (BNR34)",
     0x07a: "Nissan Skyline Sedan 350GT",
+    0x07b: "Nissan Skyline Sedan 350GT",
     0x07c: "Nissan Skyline Coupe 350GT",
+    0x07d: "Nissan Skyline Coupe 350GT",
     0x07e: "Nissan Fairlady Z (CZ32)",
+    0x07f: "Nissan Fairlady Z (CZ32)",
     0x080: "Nissan Fairlady Z (Z33)",
+    0x081: "Nissan Fairlady Z (Z33)",
     0x082: "Subaru Vivio",
+    0x083: "Subaru Vivio",
     0x084: "Subaru Impreza Wagon (GF8)",
+    0x085: "Subaru Impreza Wagon (GF8)",
     0x086: "Subaru Impreza (GC8)",
+    0x087: "Subaru Impreza (GC8)",
     0x088: "Subaru Impreza 22B",
     0x089: "Subaru Impreza (GDB)",
+    0x08a: "Subaru Impreza (GDB)",
     0x08b: "Subaru Impreza Spec C",
+    0x08c: "Subaru Impreza Spec C",
     0x08d: "Subaru Forester (SF5)",
+    0x08e: "Subaru Forester (SF5)",
     0x08f: "Subaru Forester (SG5)",
+    0x090: "Subaru Forester (SG5)",
     0x091: "Subaru Legacy Wagon (BG5)",
+    0x092: "Subaru Legacy Wagon (BG5)",
     0x093: "Subaru Legacy (BD5)",
+    0x094: "Subaru Legacy (BD5)",
     0x095: "Subaru Legacy Wagon (BH5)",
+    0x096: "Subaru Legacy Wagon (BH5)",
     0x097: "Subaru Legacy (BE5)",
+    0x098: "Subaru Legacy (BE5)",
     0x099: "Subaru Legacy Blitzen",
     0x09a: "Subaru Legacy S401",
     0x09b: "Subaru Legacy (BL5)",
+    0x09c: "Subaru Legacy (BL5)",
     0x09d: "Subaru Legacy Wagon (BP5)",
+    0x09e: "Subaru Legacy Wagon (BP5)",
     0x09f: "Subaru Alcyone",
+    0x0a0: "Subaru Alcyone",
     0x0a1: "Subaru Alcyone SVX",
+    0x0a2: "Subaru Alcyone SVX",
     0x0a3: "Suzuki Kei SportR",
+    0x0a4: "Suzuki Kei SportR",
     0x0a5: "Suzuki Swift",
+    0x0a6: "Suzuki Swift",
     0x0a7: "Suzuki Alto Works",
+    0x0a8: "Suzuki Alto Works",
     0x0a9: "Suzuki Cappuccino",
+    0x0aa: "Suzuki Cappuccino",
     0x0ab: "Toyota IST",
+    0x0ac: "Toyota IST",
     0x0ad: "Toyota Starlet (EP71)",
+    0x0ae: "Toyota Starlet (EP71)",
     0x0af: "Toyota Starlet (EP91)",
+    0x0b0: "Toyota Starlet (EP91)",
     0x0b1: "Toyota Vitz",
+    0x0b2: "Toyota Vitz",
     0x0b3: "Toyota Levin (AE85)",
+    0x0b4: "Toyota Levin (AE85)",
     0x0b5: "Toyota Trueno (AE85)",
+    0x0b6: "Toyota Trueno (AE85)",
     0x0b7: "Toyota Levin (AE86)",
+    0x0b8: "Toyota Levin (AE86)",
     0x0b9: "Toyota Trueno (AE86)",
+    0x0ba: "Toyota Trueno (AE86)",
     0x0bb: "Toyota Levin (AE111)",
+    0x0bc: "Toyota Levin (AE111)",
     0x0bd: "Toyota Trueno (AE111)",
+    0x0be: "Toyota Trueno (AE111)",
     0x0bf: "Toyota Celica (ST205)",
+    0x0c0: "Toyota Celica (ST205)",
     0x0c1: "Toyota Celica (ZZT231)",
+    0x0c2: "Toyota Celica (ZZT231)",
     0x0c3: "Toyota Caldina",
+    0x0c4: "Toyota Caldina",
     0x0c5: "Toyota MR2 (AW11)",
+    0x0c6: "Toyota MR2 (AW11)",
     0x0c7: "Toyota MR2 (SW20)",
+    0x0c8: "Toyota MR2 (SW20)",
     0x0c9: "Toyota MR-S",
+    0x0ca: "Toyota MR-S",
     0x0cb: "Toyota MR-S Zagato",
     0x0cc: "Toyota Altezza",
+    0x0cd: "Toyota Altezza",
     0x0ce: "Toyota Mark II (JZX90)",
+    0x0cf: "Toyota Mark II (JZX90)",
     0x0d0: "Toyota Mark II (JZX110)",
+    0x0d1: "Toyota Mark II (JZX110)",
     0x0d2: "Toyota Chaser (JZX100)",
+    0x0d3: "Toyota Chaser (JZX100)",
     0x0d4: "Toyota Supra (JZA70)",
+    0x0d5: "Toyota Supra (JZA70)",
     0x0d6: "Toyota Supra (JZA80)",
+    0x0d7: "Toyota Supra (JZA80)",
     0x0d8: "Special Ridox Supra",
     0x0d9: "Special Nob Silvia",
     0x0da: "Special Re-Amemiya-FD3S",
@@ -543,10 +646,17 @@ CarModel = {
     0x0f4: "Special Hamada-S13",
     0x0f5: "Special Genki-AP1",
     0x0f6: "Special JIC-Z33",
+    0x0f7: "Special Genki Honda S2000",
+    0x0f8: "Special Emotional King Lancer Evolution III",
+    0x0f9: "De Tomaso Pantera",
+    0x0fa: "De Tomaso Vallelunga",
     0x0fb: "Ford Focus",
     0x0fc: "Ford Puma",
     0x0fd: "Ford Sierra",
     0x0fe: "Ford Escort",
+    0x0ff: "Lotus Elise",
+    0x100: "Lotus Europa",
+    0x101: "Lotus Exige",
     0x102: "Volkswagen Golf GTI",
     0x103: "Volkswagen Golf R32",
     0x104: "Volkswagen New Beetle",
@@ -575,6 +685,7 @@ CarModel = {
     0x11b: "Peugeot 206 S16",
     0x11c: "Peugeot 205 T16",
     0x11d: "Mini Cooper S",
+    0x11e: "Gemballa Turbo R-GT320",
     0x11f: "Special Calibra DTM",
 }
 
@@ -585,6 +696,8 @@ Racemode = {
     0x03: "CATA Complex",
     0x04: "FL Battle",
     0x05: "LF Battle",
+    0x06: "TACB Event",
+    0x07: "CATB Event",
 }
 
 BadName1 = {
@@ -701,49 +814,6 @@ AdvanceRaceEvent = {
     0x17: "Under Litre Cup",
 }
 
-Prize = {
-    0x00: "Inexperienced Medal",
-    0x01: "MEDAL OF BALAS",
-    0x02: "MEDAL OF AMBITION",
-    0x03: "MYSTIC MEDAL",
-    0x04: "PERILOUS MEDAL",
-    0x05: "MEDAL OF SIDETES",
-    0x06: "MEDAL OF BOLD PERSON",
-    0x07: "MEDAL OF COURAGE",
-    0x08: "MEDAL OF KNIGHT",
-    0x09: "MEDAL OF TOP RANKER",
-    0x0a: "INEXPERIENCED SHIELD",
-    0x0b: "SHIELD OF HIERAX",
-    0x0c: "SHIELD OF VOTUM",
-    0x0d: "SHIELD OF PERTINAX",
-    0x0e: "SHIELD OF DIVUS",
-    0x0f: "SH. OF NOBILISIMUS",
-    0x10: "SHIELD OF BARONET",
-    0x11: "SHIELD OF DUCHESS",
-    0x12: "SHIELD OF LEGENDARY",
-    0x13: "SHIELD OF MASTER",
-    0x14: "CUP OF JULIUS",
-    0x15: "CUP OF VIOLENT WIND",
-    0x16: "CUP OF DIDIUS JULIANUS",
-    0x17: "CUP OF POPE",
-    0x18: "CUP OF SUBLIMITY",
-    0x19: "TROPHY OF CONSUL",
-    0x1a: "TROPHY OF CAESAR",
-    0x1b: "TROPHY OF GRYPOS",
-    0x1c: "TROPHY OF ASIATIKOS",
-    0x1d: "TROPHY OF PRINCE ELECTOR",
-    0x1e: "TROPHY OF KERAUNOS",
-    0x1f: "TROPHY OF PATER PATRIAE",
-    0x20: "TROPHY OR EARL",
-    0x21: "TROPHY OF BISHOP",
-    0x22: "TROPHY OR ARCHDUKE",
-    0x23: "TROPHY OF ADEPT",
-    0x24: "TROPHY OF PROMINENT",
-    0x25: "TROPHY OF NOTABLE",
-    0x26: "IMPERIAL TROPHY",
-    0x27: "TROPHY OF CONQUEROR",
-}
-
 Sponsor = {
     0x00: "Scheister",
     0x01: "Auto Reiffen",
@@ -779,6 +849,10 @@ Sponsor = {
 
 // Pointers
 
+function currentCameraPointer() => dword(dword(0x36f1fc) + 0x14)
+
+function currentCameraNotNull() => dword(0x36f1fc) !=0 && currentCameraPointer() != 0
+
 function inGamePlayerInfoPointer() => dword(0x36f390)
 
 function inGamePlayerInfoNotNull() => dword(0x36f390) !=0
@@ -805,7 +879,7 @@ function raceInfoNotNull() => dword(0x36f804) !=0
 
 // Addresses
 
-function runtime() => dword(0x36ef94)
+function currentCamera() => byte(currentCameraPointer() + 0x4f8)
 
 function currentMovie() => dword(0x36f2b4)
 
@@ -897,10 +971,6 @@ function currentNightLosses() => word(0x64b086)
 
 function numberOfWins() => word(0x64b120)
 
-function replayFlag() => bit0(0x73dec0)
-
-function optionsCheck() => dword(0x126bc5c)
-
 // Base functions
 
 function timeMS() => (dword(raceInfoPointer() + 0xc0) * 60000) + (dword(raceInfoPointer() + 0xc4) * 1000) + dword(raceInfoPointer() + 0xc8)
@@ -933,20 +1003,26 @@ function prizeNumber(){
     return TotalPrizes
 }
 
-function categoryRaceClear(CurrentLevel){
-    return CurrentLevel == currentCategoryRaceLevel() &&
-        categoryRaceClearLevel(currentTrack()) == prev(categoryRaceClearLevel(currentTrack())) + 1 &&
-        inGamePlayerInfoNotNull() &&
-        inGameContextState() == 5 &&
-        prev(inGameContextState()) == 6
-}
-
 function defeatRival(RivalID){
     return RivalID == currentRival() &&
         rivalWins(RivalID) == prev(rivalWins(RivalID)) + 1 &&
         inGamePlayerInfoNotNull() &&
         inGameContextState() == 5 &&
         prev(inGameContextState()) == 6
+}
+
+function beatAllRivals(){
+    RivalsBeaten = 0
+    for it in range(0,358){
+        RivalsBeaten = RivalsBeaten + rivalWins(it)/rivalWins(it)
+    }
+    return RivalsBeaten
+}
+
+// returns true when the player is playing, returns false when the player is either watching a replay or in the menus
+function replayCheck(){
+    return currentCameraNotNull() &&
+        currentCamera() < 3
 }
 
 function categoryRaceWin(){
@@ -956,7 +1032,9 @@ function categoryRaceWin(){
         driftTargetCategoryRace() > 0 &&
         inGameContextState() == 4 &&
         prev(inGameContextState()) == 3 &&
-        currentGamemode() == 1
+        currentGamemode() == 1 &&
+        currentAdvanceRaceEvent() != 0xffffffff &&
+        replayCheck()
 }
 
 // Achievements
@@ -1761,7 +1839,7 @@ PrizeInfo = [
     },
     {
         "ID": 15,
-        "Name": "Shield of Nobelissimus",
+        "Name": "Shield of Nobilissimus",
         "Event": "Monster Derby",
     },
     {
@@ -1893,7 +1971,7 @@ for it in PrizeInfo{
         description = "Obtain the " + it["Name"] + " from " + it["Event"],
         trigger = prizeDate(it["ID"]) < 1000 &&
             prev(prizeDate(it["ID"]) > 1000) &&
-            optionsCheck() == 0xffffffff
+            currentMenu() != 0x18
     )
 }
 
@@ -1980,7 +2058,13 @@ for it in Sponsor{
     )
 }
 
-
+achievement(
+    title = "Reign Supreme",
+    points = 50,
+    description = "Defeat every rival",
+    trigger = defeatRival(currentRival()) &&
+        beatAllRivals() == 359
+)
 
 // Sidequest/challenges
 
@@ -2001,7 +2085,8 @@ achievement(
     type = "missable",
     description = "Defeat FR Benchmark before clearing Hakone",
     trigger = defeatRival(32) &&
-        rivalWins(16) == 0
+        rivalWins(16) == 0 &&
+        replayCheck()
 )
 
 achievement(
@@ -2010,7 +2095,8 @@ achievement(
     description = "Win a duel in under 10 seconds",
     trigger = defeatRival(currentRival()) &&
         raceInfoNotNull() &&
-        timeMS() < 10000
+        timeMS() < 10000 &&
+        replayCheck()
 )
 
 achievement(
@@ -2023,7 +2109,8 @@ achievement(
         playerHealth() == 5000000 &&
         rivalHealthNotNull() &&
         rivalHealth() == 0 &&
-        prev(rivalHealth() > 0)
+        prev(rivalHealth() > 0) &&
+        replayCheck()
 )
 
 achievement(
@@ -2034,7 +2121,8 @@ achievement(
             inGamePlayerInfoNotNull() &&
             inGameContextState() == 3 &&
             prev(inGameContextState() == 2) &&
-            currentRival() != 0xffffffff
+            currentRival() != 0xffffffff &&
+            replayCheck()
         ) &&
         defeatRival(currentRival()) &&
         raceInfoNotNull() &&
@@ -2051,7 +2139,8 @@ achievement(
         currentSpeed() >= 240.0 &&
         prev(currentSpeed()) < 240.0 &&
         currentRival() != 0xffffffff &&
-        raceInfoNotNull()
+        raceInfoNotNull() &&
+        replayCheck()
 )
 
 achievement(
@@ -2073,7 +2162,8 @@ achievement(
         currentCornerDriftPoints() >= 10000 &&
         inGamePlayerInfoNotNull() &&
         driftDataNotNull() &&
-        driftCombo() > prev(driftCombo())
+        driftCombo() > prev(driftCombo()) &&
+        replayCheck()
 )
 
 achievement(
@@ -2084,12 +2174,13 @@ achievement(
             inGamePlayerInfoNotNull() &&
             inGameContextState() == 3 &&
             prev(inGameContextState() == 2) &&
-            currentCategoryRaceLevel() >= 1
+            currentCategoryRaceLevel() >= 1 &&
+            replayCheck()
         ) &&
         categoryRaceWin() &&
         raceInfoNotNull() &&
         inGamePlayerInfoNotNull() &&
-        disable_when(repeated(2, remainingCorners() < prev(remainingCorners())), inGameContextState() < 3) &&
+        disable_when(repeated(2, remainingCorners() < prev(remainingCorners())),!raceInfoNotNull()) &&
         never(inGameContextState() < 3) &&
         never(!raceInfoNotNull())
 )
@@ -2100,7 +2191,8 @@ achievement(
     description = "Win a category race with at least 10 drift sections left",
     trigger = categoryRaceWin() &&
         raceInfoNotNull() &&
-        remainingCorners() >= 10
+        remainingCorners() >= 10 &&
+        replayCheck()
 )
 
 D1CarsInfo = {
@@ -2119,7 +2211,8 @@ for it in D1CarsInfo{
         description = "Win a level 10 Category Race using the " + CarModel[it],
         trigger = categoryRaceWin() &&
             currentCarModelConquest() == it &&
-            currentCategoryRaceLevel() == 9
+            currentCategoryRaceLevel() == 9 &&
+            replayCheck()
     )
 }
 
@@ -2130,7 +2223,8 @@ achievement(
     trigger = once(
             inGameContextState() == 3 &&
             prev(inGameContextState() == 2) &&
-            currentGamemode() == 3
+            currentGamemode() == 3 &&
+            replayCheck()
         ) &&
         raceInfoNotNull() &&
         inGamePlayerInfoNotNull() &&
@@ -2147,8 +2241,8 @@ TimeTrialParams = [
     {
         "Title": "German Engineering",
         "Track": 1,
-        "TimeMins": 2,
-        "TimeSecs": 5,
+        "Time": 125000,
+        "TimeString": "2:05",
         "Car": 0x11f,
         "Direction": 1,
         "Weather": 0,
@@ -2156,8 +2250,8 @@ TimeTrialParams = [
     {
         "Title": "Casual Tofu Delivery",
         "Track": 0,
-        "TimeMins": 5,
-        "TimeSecs": 20,
+        "Time": 320000,
+        "TimeString": "5:20",
         "Car": 0x0b9,
         "Direction": 1,
         "Weather": 0,
@@ -2165,8 +2259,8 @@ TimeTrialParams = [
     {
         "Title": "King of Akina",
         "Track": 0,
-        "TimeMins": 5,
-        "TimeSecs": 15,
+        "Time": 315000,
+        "TimeString": "5:15",
         "Car": 0x05e,
         "Direction": 0,
         "Weather": 0,
@@ -2174,8 +2268,8 @@ TimeTrialParams = [
     {
         "Title": "Akagi Red Suns Part 1",
         "Track": 5,
-        "TimeMins": 4,
-        "TimeSecs": 5,
+        "Time": 245000,
+        "TimeString": "4:05",
         "Car": 0x032,
         "Direction": 1,
         "Weather": 0,
@@ -2183,8 +2277,8 @@ TimeTrialParams = [
     {
         "Title": "Akagi Red Suns Part 2",
         "Track": 5,
-        "TimeMins": 4,
-        "TimeSecs": 0,
+        "Time": 240000,
+        "TimeString": "4:00",
         "Car": 0x034,
         "Direction": 0,
         "Weather": 0,
@@ -2192,8 +2286,8 @@ TimeTrialParams = [
     {
         "Title": "No Cutting This Time",
         "Track": 3,
-        "TimeMins": 4,
-        "TimeSecs": 55,
+        "Time": 300000,
+        "TimeString": "5:00",
         "Car": 0x0c7,
         "Direction": 1,
         "Weather": 0,
@@ -2201,8 +2295,8 @@ TimeTrialParams = [
     {
         "Title": "Eyes Closed",
         "Track": 2,
-        "TimeMins": 4,
-        "TimeSecs": 55,
+        "Time": 295000,
+        "TimeString": "4:55",
         "Car": 0x088,
         "Direction": 0,
         "Weather": 0,
@@ -2210,8 +2304,8 @@ TimeTrialParams = [
     {
         "Title": "King of the Hill",
         "Track": 4,
-        "TimeMins": 2,
-        "TimeSecs": 15,
+        "Time": 140000,
+        "TimeString": "2:20",
         "Car": 0x0e0,
         "Direction": 0,
         "Weather": 0,
@@ -2219,26 +2313,26 @@ TimeTrialParams = [
     {
         "Title": "Beat the Clock",
         "Track": 4,
-        "TimeMins": 2,
-        "TimeSecs": 40,
+        "Time": 165000,
+        "TimeString": "2:45",
         "Car": 0x007,
         "Direction": 1,
         "Weather": 0,
     },
     {
-        "Title": "Brakes Preservation",
-        "Track": 7,
-        "TimeMins": 5,
-        "TimeSecs": 40,
-        "Car": 0x115,
-        "Direction": 1,
+        "Title": "Stacked Like Pancakes",
+        "Track": 1,
+        "Time": 155000,
+        "TimeString": "2:35",
+        "Car": 0x070,
+        "Direction": 0,
         "Weather": 0,
     },
     {
         "Title": "Rally Master",
         "Track": 7,
-        "TimeMins": 5,
-        "TimeSecs": 20,
+        "Time": 325000,
+        "TimeString": "5:25",
         "Car": 0x050,
         "Direction": 0,
         "Weather": 2,
@@ -2246,8 +2340,8 @@ TimeTrialParams = [
     {
         "Title": "The New President",
         "Track": 6,
-        "TimeMins": 3,
-        "TimeSecs": 15,
+        "Time": 200000,
+        "TimeString": "3:20",
         "Car": 0x0f5,
         "Direction": 1,
         "Weather": 0,
@@ -2258,16 +2352,18 @@ for it in TimeTrialParams{
     achievement(
         title = it["Title"],
         points = 10,
-        description = "In TA Attack, get a time of " + it["TimeMins"] + ":" + it["TimeSecs"] + " or less using the " + CarModel[it["Car"]] + " on " + Track[it["Track"]] + " " + Direction[it["Direction"]] + " in " + Weather[it["Weather"]] + " condition without hitting walls more than 5 times",
+        description = "In TA Attack, get a time of " + it["TimeString"] + " or less using the " + CarModel[it["Car"]] + " on " + Track[it["Track"]] + " " + Direction[it["Direction"]] + " in " + Weather[it["Weather"]] + " condition without hitting walls more than 5 times",
         trigger = once(
                 currentGamemode() == 2 &&
                 currentCarModelConquest() == it["Car"] &&
+                carType() == 0 &&
                 currentTrack() == it["Track"] &&
                 courseDirection() == it["Direction"] &&
                 weather() == it["Weather"] &&
                 inGamePlayerInfoNotNull() &&
                 inGameContextState() == 3 &&
-                prev(inGameContextState() == 2)
+                prev(inGameContextState() == 2) &&
+                replayCheck()
             ) &&
             currentGamemode() == 2 &&
             currentCarModelConquest() == it["Car"] &&
@@ -2276,7 +2372,7 @@ for it in TimeTrialParams{
             weather() == it["Weather"] &&
             raceInfoNotNull() &&
             trigger_when(
-                timeMS() < (it["TimeMins"] * 60000 + it["TimeSecs"] * 1000) &&
+                timeMS() < it["Time"] &&
                 inGamePlayerInfoNotNull() &&
                 inGameContextState() == 4 &&
                 prev(inGameContextState() == 3)
@@ -2312,8 +2408,28 @@ function speedrunCancel(){
         currentGamemode() == 9        
 }
 
+function stage1SpeedrunCheck() => defeatRival(0x10)
+
 // checks that all the necessary bosses have been beaten as an extra layer of protection
-function speedrunCheck(){
+function stage2SpeedrunCheck(){
+    return once(defeatRival(0x10)) &&
+        (defeatRival(0x3a) || defeatRival(0x5f))
+}
+
+function stage3SpeedrunCheck(){
+    return once(defeatRival(0x10)) &&
+        rivalWins(0x3a) + rivalWins(0x5f) >= 1 &&
+        (defeatRival(0x87) || defeatRival(0xb2))
+}
+
+function stage4SpeedrunCheck(){
+    return once(defeatRival(0x10)) &&
+        rivalWins(0x3a) + rivalWins(0x5f) >= 1 &&
+        rivalWins(0x87) + rivalWins(0xb2) >= 1 &&
+        (defeatRival(0xdf) || defeatRival(0x10d))
+}
+
+function stage5SpeedrunCheck(){
     return once(defeatRival(0x10)) &&
         rivalWins(0x3a) + rivalWins(0x5f) >= 1 &&
         rivalWins(0x87) + rivalWins(0xb2) >= 1 &&
@@ -2322,11 +2438,55 @@ function speedrunCheck(){
 }
 
 leaderboard(
+    "Stage 1 Speedrun",
+    "Fastest time to beat the Hakone Slasher from a new game, in a single session. Loading a save is not allowed. Make sure to use the 60Hz setting",
+    speedrunStart(),
+    speedrunCancel(),
+    stage1SpeedrunCheck(),
+    value = measured(always_true()),
+    format = "FRAMES",
+    lower_is_better = true
+)
+
+leaderboard(
+    "Stage 2 Speedrun",
+    "Fastest time to beat either of Haruna and Akagi Slashers from a new game, in a single session. Loading a save is not allowed. Make sure to use the 60Hz setting",
+    speedrunStart(),
+    speedrunCancel(),
+    stage2SpeedrunCheck(),
+    value = measured(always_true()),
+    format = "FRAMES",
+    lower_is_better = true
+)
+
+leaderboard(
+    "Stage 3 Speedrun",
+    "Fastest time to beat either of Iroha Slashers from a new game, in a single session. Loading a save is not allowed. Make sure to use the 60Hz setting",
+    speedrunStart(),
+    speedrunCancel(),
+    stage2SpeedrunCheck(),
+    value = measured(always_true()),
+    format = "FRAMES",
+    lower_is_better = true
+)
+
+leaderboard(
+    "Stage 4 Speedrun",
+    "Fastest time to beat either of Omote Rokko and Zao Slashers from a new game, in a single session. Loading a save is not allowed. Make sure to use the 60Hz setting",
+    speedrunStart(),
+    speedrunCancel(),
+    stage2SpeedrunCheck(),
+    value = measured(always_true()),
+    format = "FRAMES",
+    lower_is_better = true
+)
+
+leaderboard(
     "Any% Speedrun",
     "Fastest time to beat the Emotional King from a new game, in a single session. Loading a save is not allowed. Make sure to use the 60Hz setting",
     speedrunStart(),
     speedrunCancel(),
-    speedrunCheck(),
+    stage5SpeedrunCheck(),
     value = measured(always_true()),
     format = "FRAMES",
     lower_is_better = true
@@ -2340,7 +2500,8 @@ function timeTrialStart(TrackID, DirectionID){
         raceInfoNotNull() &&
         inGameContextState() == 4 &&
         prev(inGameContextState() == 3) &&
-        timeMS() > 80000
+        timeMS() > 80000 &&
+        replayCheck()
 }
 
 for i in Track{
@@ -2366,7 +2527,8 @@ function cornerArtistStart(TrackID, DirectionID){
         raceInfoNotNull() &&
         inGameContextState() == 4 &&
         prev(inGameContextState() == 3) &&
-        remainingCorners() == 0
+        remainingCorners() == 0 &&
+        replayCheck()
 }
 
 for i in Track{
