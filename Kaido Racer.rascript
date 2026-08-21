@@ -1438,7 +1438,7 @@ TrickstersInfo = [
 for it in TrickstersInfo{
     achievement(
         title = it["Name"],
-        points = 3,
+        points = 4,
         description = "Defeat Trickster " + it["Name"],
         trigger = defeatRival(it["RivalID"])
     )
@@ -1635,7 +1635,6 @@ function defeatTeam(RivalID){
     return teamDefeated(currentTeam) == 1 &&
     RivalID == currentRival() &&
     prev(teamDefeated(currentTeam)) == 0
-
 }
 
 for it in TeamInfo{
@@ -1643,7 +1642,10 @@ for it in TeamInfo{
         title = it["Name"],
         points = it["Size"],
         description = "Win a team battle against " + it["Name"],
-        trigger = defeatTeam(it["Member1"])
+        trigger = defeatTeam(it["Member1"]) &&
+            inGamePlayerInfoNotNull() &&
+            inGameContextState() == 5 &&
+            prev(inGameContextState()) == 6
     )
 }
 
@@ -1969,11 +1971,10 @@ for it in PrizeInfo{
         title = it["Name"],
         points = 5,
         description = "Obtain the " + it["Name"] + " from " + it["Event"],
-        trigger = prizeDate(it["ID"]) < 1000 &&
-            prev(prizeDate(it["ID"]) > 1000) &&
+        trigger = prizeDate(it["ID"]) < 100000 &&
+            prev(prizeDate(it["ID"]) > 100000) &&
             currentMenuNotNull() &&
-            currentMenu() != 0x18 &&
-            currentMenu() != 0
+            (currentMenu() == 0x04 || currentMenu() == 0x1b)
     )
 }
 
@@ -2055,6 +2056,8 @@ for it in Sponsor{
         points = 4,
         description = "Sign up with sponsor " + Sponsor[it],
         trigger = currentRival() == it + 0x169 &&
+            currentMenuNotNull() &&
+            currentMenu() == 0x27 &&
             sponsorUnlockStatus(it) == 2 &&
             prev(sponsorUnlockStatus(it)) == 1
     )
@@ -2498,6 +2501,26 @@ leaderboard(
     stage5SpeedrunCheck(),
     value = measured(always_true()),
     format = "FRAMES",
+    lower_is_better = true
+)
+
+leaderboard(
+    "Days to Emotional King",
+    "Number of in-game days taken to defeat the Emotional King",
+    defeatRival(0x13d),
+    always_false(),
+    always_true(),
+    value = measured(numberOfDays()),
+    lower_is_better = true
+)
+
+leaderboard(
+    "Days to Ground Zero",
+    "Number of in-game days taken to defeat Ground Zero",
+    defeatRival(0),
+    always_false(),
+    always_true(),
+    value = measured(numberOfDays()),
     lower_is_better = true
 )
 
