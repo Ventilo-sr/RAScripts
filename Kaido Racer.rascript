@@ -67,7 +67,7 @@ Rivals = {
     0x03b: "Tail Cracker",
     0x03c: "Over Weight",
     0x03d: "Must Steer",
-    0x03e: "Tour Of Death Valley",
+    0x03e: "Tour of Death Valley",
     0x03f: "PT Subarist",
     0x040: "Corner Nature",
     0x041: "VIP Drift",
@@ -828,7 +828,7 @@ Sponsor = {
     0x0a: "Kakinoki Racing",
     0x0b: "Briton",
     0x0c: "Strada",
-    0x0d: "Hi-Fi",
+    0x0d: "Hi Fi",
     0x0e: "Targa Top",
     0x0f: "Speed License",
     0x10: "Artt",
@@ -1147,7 +1147,7 @@ TrickstersInfo = [
     },
     {
         "RivalID": 27,
-        "Name": "Under The Star",
+        "Name": "Under the Star",
     },
     {
         "RivalID": 28,
@@ -1167,7 +1167,7 @@ TrickstersInfo = [
     },
     {
         "RivalID": 62,
-        "Name": "Tour Of Death Valley",
+        "Name": "Tour of Death Valley",
     },
     {
         "RivalID": 63,
@@ -1251,7 +1251,7 @@ TrickstersInfo = [
     },
     {
         "RivalID": 179,
-        "Name": "India Rally",
+        "Name": "India Ally",
     },
     {
         "RivalID": 180,
@@ -1459,14 +1459,14 @@ achievement(
 )
 
 achievement(
-    title = "Master",
+    title = "An Unknown Challenger",
     points = 5,
     description = "Defeat Master once",
     trigger = defeatRival(0x167)
 )
 
 achievement(
-    title = "huh",
+    title = "Many Unknown Challengers",
     points = 10,
     description = "Defeat Master 20 times",
     trigger = defeatRival(0x167) &&
@@ -1567,7 +1567,7 @@ TeamInfo = [
     },
     {
         "ID": 14,
-        "Name": "Hearts Of Men",
+        "Name": "Hearts of Men",
         "Member1": 0xc5,
         "Size": 3,
     },
@@ -1609,7 +1609,7 @@ TeamInfo = [
     },
     {
         "ID": 21,
-        "Name": "Show Inspector",
+        "Name": "Snow Inspector",
         "Member1": 0x121,
         "Size": 3,
     },
@@ -1655,7 +1655,7 @@ LoversInfo = [
     },
     {
         "Order": 1,
-        "Name": "Hi Up R",
+        "Name": "Hi up R",
         "RivalID": 0x42,
     },
     {
@@ -1971,7 +1971,9 @@ for it in PrizeInfo{
         description = "Obtain the " + it["Name"] + " from " + it["Event"],
         trigger = prizeDate(it["ID"]) < 1000 &&
             prev(prizeDate(it["ID"]) > 1000) &&
-            currentMenu() != 0x18
+            currentMenuNotNull() &&
+            currentMenu() != 0x18 &&
+            currentMenu() != 0
     )
 }
 
@@ -2322,8 +2324,8 @@ TimeTrialParams = [
     {
         "Title": "Stacked Like Pancakes",
         "Track": 1,
-        "Time": 155000,
-        "TimeString": "2:35",
+        "Time": 150000,
+        "TimeString": "2:30",
         "Car": 0x070,
         "Direction": 0,
         "Weather": 0,
@@ -2408,25 +2410,31 @@ function speedrunCancel(){
         currentGamemode() == 9        
 }
 
-function stage1SpeedrunCheck() => defeatRival(0x10)
+function stage1SpeedrunCheck(){
+    return defeatRival(0x10) &&
+        never(speedrunCancel())
+}
 
 // checks that all the necessary bosses have been beaten as an extra layer of protection
 function stage2SpeedrunCheck(){
     return once(defeatRival(0x10)) &&
-        (defeatRival(0x3a) || defeatRival(0x5f))
+        (defeatRival(0x3a) || defeatRival(0x5f)) &&
+        never(speedrunCancel())
 }
 
 function stage3SpeedrunCheck(){
     return once(defeatRival(0x10)) &&
         rivalWins(0x3a) + rivalWins(0x5f) >= 1 &&
-        (defeatRival(0x87) || defeatRival(0xb2))
+        (defeatRival(0x87) || defeatRival(0xb2)) &&
+        never(speedrunCancel())
 }
 
 function stage4SpeedrunCheck(){
     return once(defeatRival(0x10)) &&
         rivalWins(0x3a) + rivalWins(0x5f) >= 1 &&
         rivalWins(0x87) + rivalWins(0xb2) >= 1 &&
-        (defeatRival(0xdf) || defeatRival(0x10d))
+        (defeatRival(0xdf) || defeatRival(0x10d)) &&
+        never(speedrunCancel())
 }
 
 function stage5SpeedrunCheck(){
@@ -2434,7 +2442,8 @@ function stage5SpeedrunCheck(){
         rivalWins(0x3a) + rivalWins(0x5f) >= 1 &&
         rivalWins(0x87) + rivalWins(0xb2) >= 1 &&
         rivalWins(0xdf) + rivalWins(0x10d) >= 1 &&
-        defeatRival(0x13d)
+        defeatRival(0x13d) &&
+        never(speedrunCancel())
 }
 
 leaderboard(
@@ -2464,7 +2473,7 @@ leaderboard(
     "Fastest time to beat either of Iroha Slashers from a new game, in a single session. Loading a save is not allowed. Make sure to use the 60Hz setting",
     speedrunStart(),
     speedrunCancel(),
-    stage2SpeedrunCheck(),
+    stage3SpeedrunCheck(),
     value = measured(always_true()),
     format = "FRAMES",
     lower_is_better = true
@@ -2475,7 +2484,7 @@ leaderboard(
     "Fastest time to beat either of Omote Rokko and Zao Slashers from a new game, in a single session. Loading a save is not allowed. Make sure to use the 60Hz setting",
     speedrunStart(),
     speedrunCancel(),
-    stage2SpeedrunCheck(),
+    stage4SpeedrunCheck(),
     value = measured(always_true()),
     format = "FRAMES",
     lower_is_better = true
