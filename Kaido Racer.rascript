@@ -836,7 +836,7 @@ Sponsor = {
     0x12: "Watanabe Automobiles",
     0x13: "Wellweiner",
     0x14: "High Performer",
-    0x15: "Independant",
+    0x15: "Independent",
     0x16: "Speed Gear",
     0x17: "S-Style",
     0x18: "Magnesio Zero",
@@ -1044,8 +1044,7 @@ achievement(
     type = "progression",
     points = 1,
     description = "Defeat your 1st rival",
-    trigger = defeatRival(currentRival()) &&
-        numberOfWins() == 1
+    trigger = defeatRival(currentRival())
 )
 
 SlashersInfo = [
@@ -2057,7 +2056,7 @@ for it in Sponsor{
         description = "Sign up with sponsor " + Sponsor[it],
         trigger = currentRival() == it + 0x169 &&
             currentMenuNotNull() &&
-            currentMenu() == 0x27 &&
+            (currentMenu() == 0x27 || currentMenu() == 0x1b) &&
             sponsorUnlockStatus(it) == 2 &&
             prev(sponsorUnlockStatus(it)) == 1
     )
