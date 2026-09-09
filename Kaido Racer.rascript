@@ -1,6 +1,7 @@
 // Kaido Racer
 // #ID = 20777
-// MD5: ad0adf3f0662f7fcd29f6b2391168a8a - PAL-M
+// RA checksum: 0179d0436d81f0eedd304fa77963495f
+// MD5: ad0adf3f0662f7fcd29f6b2391168a8a
 
 // Lookups
 
@@ -989,7 +990,7 @@ function sponsorUnlockStatus(SponsorID) => byte(0x65363c + SponsorID)
 
 function categoryRaceClearLevel(TrackConquestID) => byte(0x653663 + TrackConquestID)
 
-function categoryRaceResult(TrackConquestID,CategoryRaceLevel,CategoryRaceEventID) => byte(0x65367e + TrackConquestID*64 + categoryRaceLevel*8 + CategoryRaceEventID)
+function categoryRaceResult(TrackConquestID,CategoryRaceLevel,CategoryRaceEventID) => byte(0x65367e + TrackConquestID*80 + CategoryRaceLevel*8 + CategoryRaceEventID)
 
 function currentCarSelected(PlayerCarID) => word(0x645e10 + 204*PlayerCarID)
 
@@ -1003,7 +1004,7 @@ function prizeNumber(){
     return TotalPrizes
 }
 
-function defeatRival(RivalID){
+function defeatRival(RivalID) {
     return RivalID == currentRival() &&
         rivalWins(RivalID) == prev(rivalWins(RivalID)) + 1 &&
         inGamePlayerInfoNotNull() &&
@@ -1626,7 +1627,7 @@ TeamInfo = [
     },
 ]
 
-function defeatTeam(RivalID){
+function defeatTeam(RivalID) {
     currentTeam = 0
     for it in TeamInfo{
         if(it["Member1"] == RivalID) currentTeam = it["ID"]
@@ -2523,7 +2524,7 @@ leaderboard(
     lower_is_better = true
 )
 
-function timeTrialStart(TrackID, DirectionID){
+function timeTrialStart(TrackID, DirectionID) {
     return currentGamemode() == 2 &&
         currentTrack() == TrackID &&
         courseDirection() == DirectionID &&
@@ -2657,4 +2658,32 @@ rich_presence_conditional_display(
 
 rich_presence_display("Playing Kaido Racer")
 
-//
+// subset Category Races
+// RA checksum: b9d1784dc5c5b9301f26f826f6c5f07b
+// MD5: 769ce4f6c91d34dd8ca32b733f008533
+
+bonus_set = achievement_set("All Category Races","BONUS",43157,20777)
+
+function categoryRaceCompleted(TrackID) {
+    racesWon = 0
+    for i in range(0,9){
+        for j in range(0,7){
+            racesWon = racesWon + categoryRaceResult(TrackID,i,j)/categoryRaceResult(TrackID,i,j)
+        }
+    }
+    return racesWon
+}
+
+for it in Track{
+    achievement(
+        title = Track[it] + " Completionist",
+        description = "Finish 1st in every category race in " + Track[it],
+        points = 25,
+        set = bonus_set,
+        trigger = categoryRaceCompleted(it) == 0 &&
+            prev(categoryRaceCompleted(it)) == 1 &&
+            currentTrack() == it &&
+            inGamePlayerInfoNotNull() &&
+            inGameContextState() == 5
+    )
+}
