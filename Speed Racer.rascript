@@ -503,7 +503,7 @@ achievement(
     description = "Unlock all cars",
     points = 10,
     trigger = currentGamemode() == 0 &&
-        inGameStatus() == 3 &&
+        inGameStatus() == 1 &&
         prev(totalFans()) < 600000 &&
         measured(totalFans() >= 600000)
 )
@@ -513,7 +513,7 @@ achievement(
     description = "Unlock every livery in Amateur Class",
     points = 10,
     trigger = currentGamemode() == 0 &&
-        inGameStatus() == 3 &&
+        inGameStatus() == 1 &&
         prev(totalFans()) < 725000 &&
         measured(totalFans() >= 725000)
 )
@@ -523,7 +523,7 @@ achievement(
     description = "Unlock every livery in Pro Am Class",
     points = 10,
     trigger = currentGamemode() == 0 &&
-        inGameStatus() == 3 &&
+        inGameStatus() == 1 &&
         prev(totalFans()) < 1125000 &&
         measured(totalFans() >= 1125000)
 )
@@ -533,7 +533,7 @@ achievement(
     description = "Unlock every livery in all classes",
     points = 25,
     trigger = currentGamemode() == 0 &&
-        inGameStatus() == 3 &&
+        inGameStatus() == 1 &&
         prev(totalFans()) < 1525000 &&
         measured(totalFans() >= 1525000)
 )
@@ -745,7 +745,7 @@ TimeAttackParams = [
     },
     {
         "ID": 18,
-        "TimeString": "5:35",
+        "TimeString": "5:30",
         "TimeValue": 33000,
     },
 ]
