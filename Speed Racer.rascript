@@ -324,7 +324,7 @@ ChampionshipParams = [
     },
     {
         "Title": "Pro Tour",
-        "Desc": "Win Cup 23 in Pro Class",
+        "Desc": "Win Cup 3 in Pro Class",
         "Points": 10,
         "CupID": 2,
     },
@@ -785,7 +785,7 @@ leaderboard(
 
 for it in Track{
     leaderboard(
-        Track[it] + " Time Attack 3 laps",
+        Track[it] + " Time Attack 3 Laps",
         "Fastest total time in Time Trial on " + Track[it],
         startlb(1) && it == currentTrack(),
         always_false(),
@@ -795,7 +795,7 @@ for it in Track{
         lower_is_better = true
     )
     leaderboard(
-        Track[it] + " Time Attack fastest lap",
+        Track[it] + " Time Attack Fastest Lap",
         "Fastest lap time in Time Trial on " + Track[it],
         startlb(1) && it == currentTrack(),
         always_false(),
